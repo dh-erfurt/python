@@ -1,3 +1,3 @@
-# DH OER
+# Python OER DH Erfurt. 
 
-This website hosts info compiled by DH Erfurt.
+Dies ist eine Open Educational Resource der DH Erfurt. Das zugehörige Jupyterbook findet sich hier. 

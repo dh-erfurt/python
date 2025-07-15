@@ -3,7 +3,7 @@
 
 author: <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a> 
 copyright: "2025"
-logo: img/logo.png
+title: "Python"
 
 # Force re-execution of notebooks on each build.
 # See https://jupyterbook.org/content/execute.html
