@@ -4,10 +4,52 @@
 format: jb-book
 root: home
 parts:
-- caption: Einführung
+- caption: Erste Schritte
   chapters:
-  - file: introduction/einfuehrung
-  - file: introduction/grundlagen
-- caption: Bibliografie
+  - file: erste_schritte/1-hallo_welt.ipynb
+  - file: erste_schritte/2-erster_ueberblick_und_orientierung.ipynb
+  - file: erste_schritte/3-python_installieren.ipynb
+  - file: erste_schritte/4-entwicklungsumgebung_einrichten.ipynb
+  - file: erste_schritte/5-umgang_mit_fehlern.ipynb
+- caption: Hintergründe
   chapters:
-  - file: bibliography
+  - file: hintergruende/1-programmiersprache.ipynb
+  - file: hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.ipynb
+  - file: hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.ipynb
+  - file: hintergruende/4-programmierparadigmen.ipynb
+- caption: Grundkonzepte und Programmierstrukturen
+  chapters:
+  - file: grundkonzepte_und_programmstruktur/1-grundlegende_syntax.ipynb
+  - file: grundkonzepte_und_programmstruktur/2-datentypen.ipynb
+  - file: grundkonzepte_und_programmstruktur/3-operatoren.ipynb
+  - file: grundkonzepte_und_programmstruktur/4-funktionen.ipynb
+  - file: grundkonzepte_und_programmstruktur/5-kontrollstrukturen.ipynb
+  - file: grundkonzepte_und_programmstruktur/6-fehlerbehandlung.ipynb
+    sections:
+      - file: grundkonzepte_und_programmstruktur/6-1-exceptions.ipynb
+      - file: grundkonzepte_und_programmstruktur/6-2-debugging.ipynb
+  - file: grundkonzepte_und_programmstruktur/7-objekte_und_modellierung.ipynb
+    sections:
+      - file: grundkonzepte_und_programmstruktur/7-1-modellierung.ipynb
+      - file: grundkonzepte_und_programmstruktur/7-2-klassen.ipynb
+- caption: Anwendungsbeispiele
+  chapters:
+  - file: anwendungsbeispiele/1-eingabe_und_ausgabe.ipynb
+  - file: anwendungsbeispiele/2-dateiverarbeitung.ipynb
+  - file: anwendungsbeispiele/3-regex.ipynb
+  - file: anwendungsbeispiele/4-tabellarische_daten_auswerten.ipynb
+  - file: anwendungsbeispiele/5-tabellarische_daten_visualisieren.ipynb
+  - file: anwendungsbeispiele/6-api_verwenden.ipynb
+  - file: anwendungsbeispiele/7-webscraping.ipynb
+- caption: Module, Libraries
+  chapters:
+  - file: module_libraries/1-built-in_python_module.ipynb
+  - file: module_libraries/2-numpy.ipynb
+  - file: module_libraries/3-spacy.ipynb
+  - file: module_libraries/4-beautifulsoup.ipynb
+- caption: Weiterführende Informationen
+  chapters:
+  - file: weiterfuehrende_informationen/1-zitierte_literatur.md 
+  - file: weiterfuehrende_informationen/2-webressourcen_und_buecher.md
+
+
