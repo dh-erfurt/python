@@ -37,9 +37,9 @@ parts:
   - file: module_libraries/1-built-in_python_module.ipynb
   - file: module_libraries/2-libraries.ipynb
     sections:
-    - file: module_libraries/2-numpy.ipynb
-    - file: module_libraries/3-spacy.ipynb
-    - file: module_libraries/4-beautifulsoup.ipynb
+    - file: module_libraries/3-numpy.ipynb
+    - file: module_libraries/4-spacy.ipynb
+    - file: module_libraries/5-beautifulsoup.ipynb
 - caption: Anwendungsbeispiele
   chapters:
   - file: anwendungsbeispiele/1-eingabe_und_ausgabe.ipynb

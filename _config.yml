@@ -31,11 +31,11 @@ html:
     - custom.css
 
 # Add launch buttons
-launch_buttons:
-  thebe: true
-  binderhub_url: ""
-  colab_url: "https://colab.research.google.com"
-  jupyterhub_url: ""
+#launch_buttons:
+# thebe: true
+#  binderhub_url: ""
+#  colab_url: "https://colab.research.google.com"
+#  jupyterhub_url: ""
 
 sphinx:
   extra_extensions:

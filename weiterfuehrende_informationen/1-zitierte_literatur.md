@@ -1,1 +1,5 @@
 # Zitierte Literatur
+
+```{bibliography}
+:all:
+```

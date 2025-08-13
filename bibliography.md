@@ -1,4 +1,0 @@
-# Bibliografie
-```{bibliography}
-:all:
-```
