@@ -32,6 +32,14 @@ parts:
     sections:
       - file: grundkonzepte_und_programmstruktur/7-1-modellierung.ipynb
       - file: grundkonzepte_und_programmstruktur/7-2-klassen.ipynb
+- caption: Module, Libraries
+  chapters:
+  - file: module_libraries/1-built-in_python_module.ipynb
+  - file: module_libraries/2-libraries.ipynb
+    sections:
+    - file: module_libraries/2-numpy.ipynb
+    - file: module_libraries/3-spacy.ipynb
+    - file: module_libraries/4-beautifulsoup.ipynb
 - caption: Anwendungsbeispiele
   chapters:
   - file: anwendungsbeispiele/1-eingabe_und_ausgabe.ipynb
@@ -41,12 +49,6 @@ parts:
   - file: anwendungsbeispiele/5-tabellarische_daten_visualisieren.ipynb
   - file: anwendungsbeispiele/6-api_verwenden.ipynb
   - file: anwendungsbeispiele/7-webscraping.ipynb
-- caption: Module, Libraries
-  chapters:
-  - file: module_libraries/1-built-in_python_module.ipynb
-  - file: module_libraries/2-numpy.ipynb
-  - file: module_libraries/3-spacy.ipynb
-  - file: module_libraries/4-beautifulsoup.ipynb
 - caption: Weiterführende Informationen
   chapters:
   - file: weiterfuehrende_informationen/1-zitierte_literatur.md 
