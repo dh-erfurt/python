@@ -1,5 +1,4 @@
 # Zitierte Literatur
 
 ```{bibliography}
-:all:
 ```
