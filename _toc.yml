@@ -11,6 +11,7 @@ parts:
   - file: erste_schritte/3-python_installieren.ipynb
   - file: erste_schritte/4-entwicklungsumgebung_einrichten.ipynb
   - file: erste_schritte/5-umgang_mit_fehlern.ipynb
+  - file: erste_schritte/6-programmierung_und_ki.ipynb
 - caption: Hintergründe
   chapters:
   - file: hintergruende/1-programmiersprache.ipynb
