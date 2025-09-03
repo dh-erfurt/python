@@ -22,17 +22,18 @@ parts:
   chapters:
   - file: grundkonzepte_und_programmstruktur/1-grundlegende_syntax.ipynb
   - file: grundkonzepte_und_programmstruktur/2-datentypen.ipynb
-  - file: grundkonzepte_und_programmstruktur/3-operatoren.ipynb
-  - file: grundkonzepte_und_programmstruktur/4-funktionen.ipynb
-  - file: grundkonzepte_und_programmstruktur/5-kontrollstrukturen.ipynb
-  - file: grundkonzepte_und_programmstruktur/6-fehlerbehandlung.ipynb
+  - file: grundkonzepte_und_programmstruktur/3-datenstrukturen.ipynb
+  - file: grundkonzepte_und_programmstruktur/4-operatoren.ipynb
+  - file: grundkonzepte_und_programmstruktur/5-funktionen.ipynb
+  - file: grundkonzepte_und_programmstruktur/6-kontrollstrukturen.ipynb
+  - file: grundkonzepte_und_programmstruktur/7-fehlerbehandlung.ipynb
     sections:
-      - file: grundkonzepte_und_programmstruktur/6-1-exceptions.ipynb
-      - file: grundkonzepte_und_programmstruktur/6-2-debugging.ipynb
-  - file: grundkonzepte_und_programmstruktur/7-objekte_und_modellierung.ipynb
+      - file: grundkonzepte_und_programmstruktur/7-1-exceptions.ipynb
+      - file: grundkonzepte_und_programmstruktur/7-2-debugging.ipynb
+  - file: grundkonzepte_und_programmstruktur/8-objekte_und_modellierung.ipynb
     sections:
-      - file: grundkonzepte_und_programmstruktur/7-1-modellierung.ipynb
-      - file: grundkonzepte_und_programmstruktur/7-2-klassen.ipynb
+      - file: grundkonzepte_und_programmstruktur/8-1-modellierung.ipynb
+      - file: grundkonzepte_und_programmstruktur/8-2-klassen.ipynb
 - caption: Module, Libraries
   chapters:
   - file: module_libraries/1-built-in_python_module.ipynb
