@@ -1,4 +1,4 @@
-# Home: OER Python
+# Einführung in die Programmierung mit Python
 
 ## Über diese Open Educational Resource (OER)
 
