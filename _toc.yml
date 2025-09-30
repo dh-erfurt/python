@@ -18,6 +18,7 @@ parts:
   - file: hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.ipynb
   - file: hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.ipynb
   - file: hintergruende/4-programmierparadigmen.ipynb
+  - file: hintergruende/5-Boolesche-Logik.ipynb
 - caption: Grundkonzepte und Programmierstrukturen
   chapters:
   - file: grundkonzepte_und_programmstruktur/1-grundlegende_syntax.ipynb
