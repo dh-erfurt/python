@@ -54,7 +54,7 @@ parts:
   - file: anwendungsbeispiele/7-webscraping.ipynb
 - caption: Weiterführende Informationen
   chapters:
-  - file: weiterfuehrende_informationen/1-zitierte_literatur.md 
+# - file: weiterfuehrende_informationen/1-zitierte_literatur.md
   - file: weiterfuehrende_informationen/2-webressourcen_und_buecher.md
 
 
