@@ -1,0 +1,796 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>APIs &#8212; Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f9176c64" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'anwendungsbeispiele/6-api_verwenden';</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Webscraping" href="7-webscraping.html" />
+    <link rel="prev" title="Visualisierung tabellarischer Daten mit matplotlib" href="5-tabellarische_daten_visualisieren.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../home.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../home.html">
+                    Home: OER Python
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Erste Schritte</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/1-hallo_welt.html">Hallo Welt!</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/2-erster_ueberblick_und_orientierung.html">Erster Überblick und Orientierung</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/3-python_installieren.html">Python installieren</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten (VS Code)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/5-umgang_mit_fehlern.html">Umgang mit Fehlern</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/6-programmierung_und_ki.html">KI als Hilfe beim Programmieren</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hintergründe</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/1-programmiersprache.html">Die Programmiersprache Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Entwicklung Programmiersprachen und Rechenmaschinen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/1-grundlegende_syntax.html">Grundlegende Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/2-datentypen.html">Datentypen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/3-datenstrukturen.html">Datenstrukturen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/4-operatoren.html">Operatoren</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/5-funktionen.html">Funktionen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/6-kontrollstrukturen.html">Kontrollstrukturen</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/7-fehlerbehandlung.html">Fehlerbehandlung</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/7-1-exceptions.html">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/7-2-debugging.html">Debugging</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/8-objekte_und_modellierung.html">Objekte und Modellierung</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/8-1-modellierung.html">Modellierung</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/8-2-klassen.html">Klassen</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module, Libraries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../module_libraries/1-built-in_python_module.html">Built-in Python-Module</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../module_libraries/2-libraries.html">Libraries</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module_libraries/3-numpy.html">NumPy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module_libraries/4-spacy.html">spaCy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module_libraries/5-beautifulsoup.html">BeautifulSoup</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anwendungsbeispiele</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1-eingabe_und_ausgabe.html">Eingabe und Ausgabe</a></li>
+<li class="toctree-l1"><a class="reference internal" href="2-dateiverarbeitung.html">Dateiverarbeitung: Dateien lesen/schreiben</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3-regex.html">Reguläre Ausdrücke</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4-tabellarische_daten_auswerten.html">Auswertung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="5-tabellarische_daten_visualisieren.html">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="7-webscraping.html">Webscraping</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Zitierte Literatur</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html">Webressourcen und Bücher</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/dh-erfurt/default-jupyterbook" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/dh-erfurt/default-jupyterbook/issues/new?title=Issue%20on%20page%20%2Fanwendungsbeispiele/6-api_verwenden.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/anwendungsbeispiele/6-api_verwenden.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>APIs</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#web-apis-und-das-http">Web-APIs und das HTTP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-methoden">HTTP-Methoden</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-statuscodes">HTTP-Statuscodes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel">Beispiel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zugang-und-beispiele-fur-apis">Zugang und Beispiele für APIs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aufgaben">Aufgaben</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen">Weiterführende Informationen</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="apis">
+<h1>APIs<a class="headerlink" href="#apis" title="Link to this heading">#</a></h1>
+<p><em>APIs (Application Programming Interfaces)</em> ermöglichen es, dass Programme miteinander kommunizieren. So kann Python-Code beispielsweise Daten von einem Webservice abrufen. APIs liefern Daten oft im <em>JSON</em>-Format, das leicht auslesbar ist (s. <a class="reference internal" href="../module_libraries/1-built-in_python_module.html"><span class="std std-doc">Built-in Python-Module</span></a>).</p>
+<section id="web-apis-und-das-http">
+<h2>Web-APIs und das HTTP<a class="headerlink" href="#web-apis-und-das-http" title="Link to this heading">#</a></h2>
+<p>Web-APIs werden oft über <em>HTTP (Hypertext Transfer Protocol)</em> angesprochen, das Standardprotokoll für Datenübertragung im Web. Es legt fest, wie <em>Client</em> (d. h., der Python-Code) und <em>Server</em> miteinander kommunizieren.</p>
+<section id="http-methoden">
+<h3>HTTP-Methoden<a class="headerlink" href="#http-methoden" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Methode</p></th>
+<th class="head"><p>Beschreibung</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GET</p></td>
+<td><p>Daten vom Server abrufen</p></td>
+</tr>
+<tr class="row-odd"><td><p>POST</p></td>
+<td><p>Daten an den Server senden</p></td>
+</tr>
+<tr class="row-even"><td><p>PUT</p></td>
+<td><p>Daten auf dem Server aktualisieren</p></td>
+</tr>
+<tr class="row-odd"><td><p>PATCH</p></td>
+<td><p>Teilweise Aktualisierung von Daten auf dem Server</p></td>
+</tr>
+<tr class="row-even"><td><p>DELETE</p></td>
+<td><p>Daten auf dem Server löschen</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="http-statuscodes">
+<h3>HTTP-Statuscodes<a class="headerlink" href="#http-statuscodes" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Statuscode</p></th>
+<th class="head"><p>Bedeutung</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>OK – Anfrage erfolgreich</p></td>
+</tr>
+<tr class="row-odd"><td><p>201</p></td>
+<td><p>Created – Ressource erfolgreich erstellt</p></td>
+</tr>
+<tr class="row-even"><td><p>400</p></td>
+<td><p>Bad Request – Ungültige Anfrage</p></td>
+</tr>
+<tr class="row-odd"><td><p>401</p></td>
+<td><p>Unauthorized – Keine Berechtigung / Authentifizierung erforderlich</p></td>
+</tr>
+<tr class="row-even"><td><p>403</p></td>
+<td><p>Forbidden – Zugriff verweigert</p></td>
+</tr>
+<tr class="row-odd"><td><p>404</p></td>
+<td><p>Not Found – Ressource nicht gefunden</p></td>
+</tr>
+<tr class="row-even"><td><p>500</p></td>
+<td><p>Internal Server Error – Serverfehler</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">requests</span></code> ist eine Python-Bibliothek, die für HTTP-Anfragen verwendet wird. Sie wird folgendermaßen installiert:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>requests
+</pre></div>
+</div>
+</section>
+</section>
+<section id="beispiel">
+<h2>Beispiel<a class="headerlink" href="#beispiel" title="Link to this heading">#</a></h2>
+<p>Will man z. B. aktuelle Wetterdaten für Berlin in seinen Code einbauen, kann man dazu die API von <a class="reference external" href="https://open-meteo.com/">Open-Meteo</a> verwenden.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://api.open-meteo.com/v1/forecast&quot;</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;latitude&quot;</span><span class="p">:</span> <span class="mf">52.31</span><span class="p">,</span>    <span class="c1"># Breitengrad Berlin</span>
+    <span class="s2">&quot;longitude&quot;</span><span class="p">:</span> <span class="mf">13.24</span><span class="p">,</span>  <span class="c1"># Längengrad Berlin</span>
+    <span class="s2">&quot;hourly&quot;</span><span class="p">:</span> <span class="s2">&quot;temperature_2m&quot;</span>
+<span class="p">}</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
+    <span class="n">daten</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+    <span class="c1"># Temperatur um Mitternacht ausgeben (erste Stunde)</span>
+    <span class="n">aktuelle_temp</span> <span class="o">=</span> <span class="n">daten</span><span class="p">[</span><span class="s1">&#39;hourly&#39;</span><span class="p">][</span><span class="s1">&#39;temperature_2m&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Temperatur um Mitternacht in Berlin: </span><span class="si">{</span><span class="n">aktuelle_temp</span><span class="si">}</span><span class="s2"> °C&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Fehler beim Abrufen der Wetterdaten&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="zugang-und-beispiele-fur-apis">
+<h2>Zugang und Beispiele für APIs<a class="headerlink" href="#zugang-und-beispiele-fur-apis" title="Link to this heading">#</a></h2>
+<p>Viele APIs sind nicht frei zugänglich, sondern erfordern einen <em>API Key</em>, also einen persönlichen Zugangscode, der bei jeder Anfrage mitgesendet wird. Dazu ist oft eine Registrierung beim Anbieter notwendig, die mitunter kostenpflichtig ist. Oft gibt es auch Anfragen-Limits pro Tag oder pro Minute, um Missbrauch zu verhindern und die Serverlast zu kontrollieren.</p>
+<p>APIs gibt es für viele verschiedene Webservices, z. B.:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>API Name</p></th>
+<th class="head"><p>Beschreibung</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Google Maps API</p></td>
+<td><p>Geodaten, Routen, Karten</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenWeatherMap API</p></td>
+<td><p>Wetterdaten, Vorhersagen</p></td>
+</tr>
+<tr class="row-even"><td><p>Twitter / X API</p></td>
+<td><p>Tweets, Trends, Nutzerinformationen</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spotify Web API</p></td>
+<td><p>Musikdaten, Playlisten, Empfehlungen</p></td>
+</tr>
+<tr class="row-even"><td><p>NASA APIs</p></td>
+<td><p>Weltraumbilder, Missionsdaten, Astronomieinfos</p></td>
+</tr>
+<tr class="row-odd"><td><p>GitHub REST API</p></td>
+<td><p>Repositories, Issues, Pull Requests</p></td>
+</tr>
+<tr class="row-even"><td><p>DBpedia API</p></td>
+<td><p>Strukturierte Daten aus Wikipedia</p></td>
+</tr>
+<tr class="row-odd"><td><p>Europeana API</p></td>
+<td><p>Kulturelle Objekte, Sammlungen, Metadaten</p></td>
+</tr>
+<tr class="row-even"><td><p>Oxford Dictionaries API</p></td>
+<td><p>Wörterbuch, Definitionen, Übersetzungen</p></td>
+</tr>
+<tr class="row-odd"><td><p>Project Gutenberg API</p></td>
+<td><p>Zugriff auf freie literarische Werke</p></td>
+</tr>
+<tr class="row-even"><td><p>Open Library API</p></td>
+<td><p>Buchdaten, Metadaten, Autoren</p></td>
+</tr>
+<tr class="row-odd"><td><p>World Bank API</p></td>
+<td><p>Wirtschaftsdaten, Statistiken</p></td>
+</tr>
+<tr class="row-even"><td><p>PokéAPI</p></td>
+<td><p>Pokémon-Daten</p></td>
+</tr>
+<tr class="row-odd"><td><p>Open Brewery DB</p></td>
+<td><p>Brauereidaten</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="aufgaben">
+<h2>Aufgaben<a class="headerlink" href="#aufgaben" title="Link to this heading">#</a></h2>
+<p>Wir betrachten nun die <a class="reference external" href="https://www.openbrewerydb.org/">Open Brewery DB</a>-API, die Daten zu Brauereien zur Verfügung stellt.</p>
+<p>Zählen Sie, wie viele Brauereien es im Bundesstaat <em>California</em> gibt.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Lösung</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://api.openbrewerydb.org/v1/breweries&quot;</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;by_state&quot;</span><span class="p">:</span> <span class="s2">&quot;california&quot;</span><span class="p">,</span> <span class="s2">&quot;per_page&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;page&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+
+<span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">!=</span> <span class="mi">200</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Fehler: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">break</span>
+    <span class="n">breweries</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">breweries</span><span class="p">:</span>  <span class="c1"># keine weiteren Ergebnisse</span>
+        <span class="k">break</span>
+    <span class="n">count</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">breweries</span><span class="p">)</span>
+    <span class="n">params</span><span class="p">[</span><span class="s2">&quot;page&quot;</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Anzahl der Brauereien in California: </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details><p>Geben Sie aus, wie viele Brauereien es pro Typ in Texas gibt.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Lösung</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://api.openbrewerydb.org/v1/breweries&quot;</span>
+
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;by_state&quot;</span><span class="p">:</span> <span class="s2">&quot;texas&quot;</span><span class="p">,</span> <span class="s2">&quot;per_page&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">}</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
+    <span class="n">breweries</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+    <span class="n">types</span> <span class="o">=</span> <span class="p">[</span><span class="n">brewery</span><span class="p">[</span><span class="s2">&quot;brewery_type&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">brewery</span> <span class="ow">in</span> <span class="n">breweries</span><span class="p">]</span>
+    <span class="n">type_counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">types</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">type_counts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Fehler: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="weiterfuhrende-informationen">
+<h2>Weiterführende Informationen<a class="headerlink" href="#weiterfuhrende-informationen" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Dokumentation <code class="docutils literal notranslate"><span class="pre">requests</span></code>: <a class="reference external" href="https://requests.readthedocs.io/en/latest/">https://requests.readthedocs.io/en/latest/</a></p></li>
+<li><p>Dokumentation <code class="docutils literal notranslate"><span class="pre">open-meteo</span></code>: <a class="reference external" href="https://open-meteo.com/">https://open-meteo.com/</a></p></li>
+<li><p>Dokumentation <code class="docutils literal notranslate"><span class="pre">Open</span> <span class="pre">Brewery</span> <span class="pre">DB</span></code>: <a class="reference external" href="https://www.openbrewerydb.org/">https://www.openbrewerydb.org/</a></p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./anwendungsbeispiele"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="5-tabellarische_daten_visualisieren.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="7-webscraping.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Webscraping</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#web-apis-und-das-http">Web-APIs und das HTTP</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-methoden">HTTP-Methoden</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-statuscodes">HTTP-Statuscodes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel">Beispiel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zugang-und-beispiele-fur-apis">Zugang und Beispiele für APIs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aufgaben">Aufgaben</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen">Weiterführende Informationen</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a>
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

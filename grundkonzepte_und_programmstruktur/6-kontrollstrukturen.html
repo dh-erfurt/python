@@ -1,0 +1,1241 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Kontrollstrukturen &#8212; Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f9176c64" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'grundkonzepte_und_programmstruktur/6-kontrollstrukturen';</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Fehlerbehandlung" href="7-fehlerbehandlung.html" />
+    <link rel="prev" title="Funktionen" href="5-funktionen.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../home.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../home.html">
+                    Einführung in die Programmierung mit Python
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Erste Schritte</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/1-hallo_welt.html">Hallo Welt!</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/2-erster_ueberblick_und_orientierung.html">Erster Überblick und Orientierung</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/3-python_installieren.html">Python installieren</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten (VS Code)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/5-umgang_mit_fehlern.html">Umgang mit Fehlern</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/6-programmierung_und_ki.html">KI als Hilfe beim Programmieren</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hintergründe</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/1-programmiersprache.html">Die Programmiersprache Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Überblick zur Entwicklung von Rechenmaschinen und Programmiersprachen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1-grundlegende_syntax.html">Grundlegende Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="2-datentypen.html">Datentypen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3-datenstrukturen.html">Datenstrukturen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4-operatoren.html">Operatoren</a></li>
+<li class="toctree-l1"><a class="reference internal" href="5-funktionen.html">Funktionen</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Kontrollstrukturen</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="7-fehlerbehandlung.html">Fehlerbehandlung</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="7-1-exceptions.html">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7-2-debugging.html">Debugging</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="8-objekte_und_modellierung.html">Objekte und Modellierung</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="8-1-modellierung.html">Modellierung</a></li>
+<li class="toctree-l2"><a class="reference internal" href="8-2-klassen.html">Klassen</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module, Libraries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../module_libraries/1-built-in_python_module.html">Built-in Python-Module</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../module_libraries/2-libraries.html">Libraries</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module_libraries/3-numpy.html">NumPy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module_libraries/4-spacy.html">spaCy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module_libraries/5-beautifulsoup.html">BeautifulSoup</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anwendungsbeispiele</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/1-eingabe_und_ausgabe.html">Eingabe und Ausgabe</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-dateiverarbeitung.html">Dateiverarbeitung: Dateien lesen/schreiben</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/3-regex.html">Reguläre Ausdrücke</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/4-tabellarische_daten_auswerten.html">Auswertung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/5-tabellarische_daten_visualisieren.html">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/6-api_verwenden.html">APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/7-webscraping.html">Webscraping</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Zitierte Literatur</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html">Webressourcen und Bücher</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/dh-erfurt/default-jupyterbook" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/dh-erfurt/default-jupyterbook/issues/new?title=Issue%20on%20page%20%2Fgrundkonzepte_und_programmstruktur/6-kontrollstrukturen.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/grundkonzepte_und_programmstruktur/6-kontrollstrukturen.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Kontrollstrukturen</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bedingungen">Bedingungen</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bedingte-anweisungen-mit-if">Bedingte Anweisungen mit <code class="docutils literal notranslate"><span class="pre">if</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#grundstruktur">Grundstruktur</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel">Beispiel</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#if-mit-else"><code class="docutils literal notranslate"><span class="pre">if</span></code> mit <code class="docutils literal notranslate"><span class="pre">else</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mehrere-bedingungen-mit-elif">Mehrere Bedingungen mit <code class="docutils literal notranslate"><span class="pre">elif</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#schleifen">Schleifen</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#for-schleifen"><code class="docutils literal notranslate"><span class="pre">for</span></code>-Schleifen</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Grundstruktur</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Beispiel</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ubungen">Übungen</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#break-und-continue"><code class="docutils literal notranslate"><span class="pre">break</span></code> und <code class="docutils literal notranslate"><span class="pre">continue</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-mit-break">Beispiel mit <code class="docutils literal notranslate"><span class="pre">break</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-mit-continue">Beispiel mit <code class="docutils literal notranslate"><span class="pre">continue</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ubungen-zu-break-und-continue">Übungen zu break und continue</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#while-schleifen">while-Schleifen</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Grundstruktur</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Beispiel</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#nutzer-eingabe-mit-input">Nutzer-Eingabe mit <code class="docutils literal notranslate"><span class="pre">input()</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Beispiel</a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ubung-kaffeeautomat">Übung: Kaffeeautomat</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#while-else"><code class="docutils literal notranslate"><span class="pre">while</span></code>-<code class="docutils literal notranslate"><span class="pre">else</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Beispiel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arbeiten-mit-indizes">Arbeiten mit Indizes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-while-schleife">Beispiel: <code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verschachtelte-schleifen-nested-loops">Verschachtelte Schleifen (<em>Nested Loops</em>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ubung">Übung</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zahlenfolgen-erzeugen-mit-range">Zahlenfolgen erzeugen mit <code class="docutils literal notranslate"><span class="pre">range()</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#syntax">Syntax</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiele">Beispiele</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zusammenfassung">Zusammenfassung</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="kontrollstrukturen">
+<h1>Kontrollstrukturen<a class="headerlink" href="#kontrollstrukturen" title="Link to this heading">#</a></h1>
+<p>Kontrollstrukturen bestimmen die Reihenfolge, in der Anweisungen in einem Programm ausgeführt werden.
+Sie erlauben es, Entscheidungen zu treffen, Wiederholungen zu steuern und den Programmfluss flexibel zu gestalten.</p>
+<p>Zentrale Kontrollstrukturen in Python sind:</p>
+<ul class="simple">
+<li><p>Bedingungen (Verzweigungen)
+<code class="docutils literal notranslate"><span class="pre">if</span></code>, <code class="docutils literal notranslate"><span class="pre">elif</span></code>, <code class="docutils literal notranslate"><span class="pre">else</span></code> – Ausführung von Code abhängig von Bedingungen (Wahrheitswerten)</p></li>
+<li><p>Schleifen (Wiederholungen)</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">for</span></code>-Schleife – zur Iteration über Sequenzen</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife – solange eine Bedingung erfüllt ist</p></li>
+</ul>
+</li>
+</ul>
+<section id="bedingungen">
+<h2>Bedingungen<a class="headerlink" href="#bedingungen" title="Link to this heading">#</a></h2>
+<section id="bedingte-anweisungen-mit-if">
+<h3>Bedingte Anweisungen mit <code class="docutils literal notranslate"><span class="pre">if</span></code><a class="headerlink" href="#bedingte-anweisungen-mit-if" title="Link to this heading">#</a></h3>
+<p>Mit <code class="docutils literal notranslate"><span class="pre">if</span></code> können Anweisungen abhängig von einer Bedingung ausgeführt werden.
+Der Codeblock unter <code class="docutils literal notranslate"><span class="pre">if</span></code> wird nur ausgeführt, wenn die Bedingung <code class="docutils literal notranslate"><span class="pre">True</span></code> ist.</p>
+<section id="grundstruktur">
+<h4>Grundstruktur<a class="headerlink" href="#grundstruktur" title="Link to this heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">condition</span><span class="p">:</span>
+      <span class="c1"># Code wird ausgeführt, wenn condition True ist</span>
+</pre></div>
+</div>
+</section>
+<section id="beispiel">
+<h4>Beispiel<a class="headerlink" href="#beispiel" title="Link to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">alter</span> <span class="o">=</span> <span class="mi">20</span>
+
+<span class="k">if</span> <span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Volljährig&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Volljährig
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="if-mit-else">
+<h3><code class="docutils literal notranslate"><span class="pre">if</span></code> mit <code class="docutils literal notranslate"><span class="pre">else</span></code><a class="headerlink" href="#if-mit-else" title="Link to this heading">#</a></h3>
+<p>Um auch einen Codepfad für den Fall zu definieren, dass die Bedingung nicht erfüllt ist, ergänzt man <code class="docutils literal notranslate"><span class="pre">else</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">alter</span> <span class="o">=</span> <span class="mi">15</span>
+
+<span class="k">if</span> <span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Volljährig&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Minderjährig&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Minderjährig
+</pre></div>
+</div>
+</div>
+</div>
+<!--
+ich glaube das Bild macht es verwirrender?
+<p class="cpation">Aktivitätsdiagramm einer if-else-Anweisung, Wikimedia CC0</p>
+
+![bg left 90%](../bilder/if-else.png)--></section>
+<section id="mehrere-bedingungen-mit-elif">
+<h3>Mehrere Bedingungen mit <code class="docutils literal notranslate"><span class="pre">elif</span></code><a class="headerlink" href="#mehrere-bedingungen-mit-elif" title="Link to this heading">#</a></h3>
+<p>Wenn mehr als zwei Fälle unterschieden werden sollen, verwendet man <code class="docutils literal notranslate"><span class="pre">elif</span></code> (= <em>else if</em>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">note</span> <span class="o">=</span> <span class="mi">2</span>
+
+<span class="k">if</span> <span class="n">note</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sehr gut&quot;</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">note</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Gut&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bitte noch weiter üben!&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Gut
+</pre></div>
+</div>
+</div>
+</div>
+<p>Referenz:
+<a class="reference external" href="https://www.w3schools.com/python/python_conditions.asp">https://www.w3schools.com/python/python_conditions.asp</a></p>
+</section>
+</section>
+<section id="schleifen">
+<h2>Schleifen<a class="headerlink" href="#schleifen" title="Link to this heading">#</a></h2>
+<section id="for-schleifen">
+<h3><code class="docutils literal notranslate"><span class="pre">for</span></code>-Schleifen<a class="headerlink" href="#for-schleifen" title="Link to this heading">#</a></h3>
+<p>Eine <code class="docutils literal notranslate"><span class="pre">for</span></code>-Schleife iteriert über eine Sequenz (Liste, String, Range-Objekt, …).</p>
+<section id="id1">
+<h4>Grundstruktur<a class="headerlink" href="#id1" title="Link to this heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">sequenz</span><span class="p">:</span>
+    <span class="c1"># mach etwas mit dem Element</span>
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h4>Beispiel<a class="headerlink" href="#id2" title="Link to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;red&quot;</span><span class="p">,</span> <span class="s2">&quot;blue&quot;</span><span class="p">,</span> <span class="s2">&quot;green&quot;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">colors</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>red
+blue
+green
+</pre></div>
+</div>
+</div>
+</div>
+<p>Eine for-Schleife <em>iteriert</em> über eine Sequenz: <em>color</em> referenziert nacheinander jedes Element aus der Liste.
+<em>Iterieren</em> bedeutet hierbei, eine Abfolge von Anweisungen wiederholt auszuführen.</p>
+<p><strong>Ablauf im Hintergrund</strong>:</p>
+<ol class="arabic simple">
+<li><p>Python nimmt das erste Element der Liste (<code class="docutils literal notranslate"><span class="pre">red</span></code>) und führt den Schleifenblock aus (<code class="docutils literal notranslate"><span class="pre">print(color)</span></code>)</p></li>
+<li><p>Python nimmt das zweite Element der Liste (<code class="docutils literal notranslate"><span class="pre">blue</span></code>) und führt den Schleifenblock aus, usw.</p></li>
+<li><p>Am Ende wurden alle Elemente der Sequenz verarbeitet.</p></li>
+</ol>
+<p>Diese Funktionsweise kann man u.a. <a class="reference external" href="https://pythontutor.com/python-compiler.html">hier</a> visualisieren. Dazu einfach den Code kopieren und Schritt für Schritt ausführen lassen.</p>
+<p>Weitere Infos: For-Schleifen, <a class="reference external" href="https://www.w3schools.com/python/python_for_loops.asp">https://www.w3schools.com/python/python_for_loops.asp</a></p>
+</section>
+<section id="ubungen">
+<h4>Übungen<a class="headerlink" href="#ubungen" title="Link to this heading">#</a></h4>
+<ol class="arabic simple">
+<li><p>Schreiben Sie ein Programm, das eine neue Liste mit nur den geraden Zahlen aus einer gegebenen Liste erstellt.</p></li>
+<li><p>Gegeben ist ein Text <code class="docutils literal notranslate"><span class="pre">text</span> <span class="pre">=</span> <span class="pre">&quot;A</span> <span class="pre">long</span> <span class="pre">time</span> <span class="pre">ago</span> <span class="pre">in</span> <span class="pre">a</span> <span class="pre">galaxy</span> <span class="pre">far,</span> <span class="pre">far</span> <span class="pre">away....&quot;</span></code>, Schreiben Sie ein Programm, das über den Text iteriert und jedes Zeichen einzeln ausgibt.</p></li>
+<li><p>Sie haben folgende Liste an Wörtern: <code class="docutils literal notranslate"><span class="pre">[&quot;Apfel&quot;,</span> <span class="pre">&quot;Banane&quot;,</span> <span class="pre">&quot;Kirsche&quot;,</span> <span class="pre">&quot;Pflaume&quot;]</span></code>. Geben Sie jedes Wort in der Liste in Großbuchstaben aus.</p></li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Lösung Übung 1</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">zahlen</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">gerade_zahlen</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">zahl</span> <span class="ow">in</span> <span class="n">zahlen</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">zahl</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">gerade_zahlen</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">zahl</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">gerade_zahlen</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Lösung Übung 2</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;A long time ago in a galaxy far, far away....&quot;</span>
+<span class="k">for</span> <span class="n">buchstabe</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">buchstabe</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Lösung Übung 3</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;red&quot;</span><span class="p">,</span> <span class="s2">&quot;blue&quot;</span><span class="p">,</span> <span class="s2">&quot;green&quot;</span><span class="p">,</span> <span class="s2">&quot;yellow&quot;</span><span class="p">,</span> <span class="s2">&quot;orange&quot;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">colors</span><span class="p">:</span> 
+    <span class="nb">print</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">color</span> <span class="o">==</span> <span class="s2">&quot;yellow&quot;</span><span class="p">:</span>
+        <span class="k">break</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Schleife beendet&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+</section>
+<section id="break-und-continue">
+<h3><code class="docutils literal notranslate"><span class="pre">break</span></code> und <code class="docutils literal notranslate"><span class="pre">continue</span></code><a class="headerlink" href="#break-und-continue" title="Link to this heading">#</a></h3>
+<p>Mit <code class="docutils literal notranslate"><span class="pre">break</span></code> kann man die Schleife anhalten, bevor sie durch die ganze Sequenz iteriert ist. Die Schleife wird genau an der Stelle gestoppt, wo sich das <code class="docutils literal notranslate"><span class="pre">break</span></code>-Statement befindet, d. h. alles davor wird ausgeführt.</p>
+<p>Mit dem Schlüsselwort <code class="docutils literal notranslate"><span class="pre">continue</span></code> kann man die Schleife sofort zur nächsten Iteration schicken, d. h. Aussagen danach werden für das aktuelle Element nicht mehr ausgeführt.</p>
+<section id="beispiel-mit-break">
+<h4>Beispiel mit <code class="docutils literal notranslate"><span class="pre">break</span></code><a class="headerlink" href="#beispiel-mit-break" title="Link to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">zahlen</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="n">gesucht</span> <span class="o">=</span> <span class="mi">19</span>
+
+<span class="k">for</span> <span class="n">zahl</span> <span class="ow">in</span> <span class="n">zahlen</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">zahl</span> <span class="o">==</span> <span class="n">gesucht</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Zahl </span><span class="si">{</span><span class="n">gesucht</span><span class="si">}</span><span class="s2"> gefunden!&quot;</span><span class="p">)</span>
+        <span class="k">break</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Zahl 19 gefunden!
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="beispiel-mit-continue">
+<h4>Beispiel mit <code class="docutils literal notranslate"><span class="pre">continue</span></code><a class="headerlink" href="#beispiel-mit-continue" title="Link to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;red&quot;</span><span class="p">,</span> <span class="s2">&quot;blue&quot;</span><span class="p">,</span> <span class="s2">&quot;green&quot;</span><span class="p">,</span> <span class="s2">&quot;yellow&quot;</span><span class="p">,</span> <span class="s2">&quot;orange&quot;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">colors</span><span class="p">:</span> 
+    <span class="nb">print</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">color</span> <span class="o">==</span> <span class="s2">&quot;blue&quot;</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Die Farbe gefällt mir.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Schleife beendet&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>red
+Die Farbe gefällt mir.
+blue
+green
+Die Farbe gefällt mir.
+yellow
+Die Farbe gefällt mir.
+orange
+Die Farbe gefällt mir.
+Schleife beendet
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ubungen-zu-break-und-continue">
+<h4>Übungen zu break und continue<a class="headerlink" href="#ubungen-zu-break-und-continue" title="Link to this heading">#</a></h4>
+<p>Gegeben ist eine Liste <code class="docutils literal notranslate"><span class="pre">woerter</span> <span class="pre">=</span> <span class="pre">[&quot;Hallo&quot;,</span> <span class="pre">&quot;Stopp&quot;,</span> <span class="pre">&quot;wie&quot;,</span> <span class="pre">&quot;geht&quot;,</span> <span class="pre">&quot;es&quot;,</span> <span class="pre">&quot;Dir&quot;]</span></code>.</p>
+<ol class="arabic simple">
+<li><p>Schreiben Sie ein Programm, das die Liste durchläuft, und beenden Sie die Schleife sofort, wenn das Wort “Stopp” gefunden wird. Geben Sie alle vorherigen Wörter aus.</p></li>
+<li><p>Geben Sie nur die Wörter mit mindestens 4 Buchstaben aus. Verwenden Sie <code class="docutils literal notranslate"><span class="pre">continue</span></code>, um kürzere Wörter zu überspringen.</p></li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Übung 1 Lösung</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">woerter</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Hallo&quot;</span><span class="p">,</span> <span class="s2">&quot;Du&quot;</span><span class="p">,</span> <span class="s2">&quot;Stopp&quot;</span><span class="p">,</span> <span class="s2">&quot;Wie&quot;</span><span class="p">,</span> <span class="s2">&quot;geht&quot;</span><span class="p">,</span> <span class="s2">&quot;es&quot;</span><span class="p">,</span> <span class="s2">&quot;Dir&quot;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">wort</span> <span class="ow">in</span> <span class="n">woerter</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">wort</span> <span class="o">==</span> <span class="s2">&quot;Stopp&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Wort &#39;Stopp&#39; gefunden. Die Schleife wird abgebrochen.&quot;</span><span class="p">)</span>
+        <span class="k">break</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">wort</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Übung 2 Lösung</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">woerter</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Hallo&quot;</span><span class="p">,</span> <span class="s2">&quot;Stopp&quot;</span><span class="p">,</span> <span class="s2">&quot;wie&quot;</span><span class="p">,</span> <span class="s2">&quot;geht&quot;</span><span class="p">,</span> <span class="s2">&quot;es&quot;</span><span class="p">,</span> <span class="s2">&quot;Dir&quot;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">wort</span> <span class="ow">in</span> <span class="n">woerter</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">wort</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="k">continue</span>  <span class="c1"># überspringt Wörter mit weniger als 4 Buchstaben</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">wort</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+</section>
+<section id="while-schleifen">
+<h3>while-Schleifen<a class="headerlink" href="#while-schleifen" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleifen wiederholen sich so lange, wie eine Bedingung <code class="docutils literal notranslate"><span class="pre">True</span></code> ist.</p>
+<section id="id3">
+<h4>Grundstruktur<a class="headerlink" href="#id3" title="Link to this heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">while</span> <span class="n">Bedingung</span><span class="p">:</span>
+    <span class="c1"># Codeblock, der wiederholt wird</span>
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h4>Beispiel<a class="headerlink" href="#id4" title="Link to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;x ist:&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">+=</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>x ist: 0
+x ist: 1
+x ist: 2
+x ist: 3
+x ist: 4
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">0</span></code>: Startwert wird gesetzt</p></li>
+<li><p>Schleife läuft, solange <code class="docutils literal notranslate"><span class="pre">x</span></code> kleiner als 5 ist</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">+=</span> <span class="pre">1</span></code>, Kurzschreibweise für <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">1</span></code>: erhöht x in jedem Schleifendurchlauf um 1 (Inkrement)</p></li>
+</ul>
+<p>Weitere Infos: while-Schleifen, <a class="reference external" href="https://www.w3schools.com/python/python_while_loops.asp">https://www.w3schools.com/python/python_while_loops.asp</a></p>
+<p>Sinnvoll ist der Einsatz einer <code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife beispielsweise, wenn die Anzahl der Wiederholungen nicht im Voraus feststeht (z. B., wenn der User zur Eingabe eines Wertes aufgefordert wird).</p>
+</section>
+<section id="nutzer-eingabe-mit-input">
+<h4>Nutzer-Eingabe mit <code class="docutils literal notranslate"><span class="pre">input()</span></code><a class="headerlink" href="#nutzer-eingabe-mit-input" title="Link to this heading">#</a></h4>
+<p>Die Funktion <code class="docutils literal notranslate"><span class="pre">input()</span></code> ermöglicht es, Benutzereingaben über die Konsole entgegenzunehmen. Sie gibt den eingegebenen Text als String zurück, der anschließend im Programm weiterverarbeitet werden kann.</p>
+<p>Weitere Infos:Python input() Function, <a class="reference external" href="https://www.w3schools.com/python/ref_func_input.asp">https://www.w3schools.com/python/ref_func_input.asp</a></p>
+<section id="id5">
+<h5>Beispiel<a class="headerlink" href="#id5" title="Link to this heading">#</a></h5>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">korrektes_passwort</span> <span class="o">=</span> <span class="s2">&quot;geheim&quot;</span>
+<span class="n">eingabe</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+
+<span class="k">while</span> <span class="n">eingabe</span> <span class="o">!=</span> <span class="n">korrektes_passwort</span><span class="p">:</span>
+    <span class="n">eingabe</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Bitte Passwort eingeben: &quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">eingabe</span> <span class="o">!=</span> <span class="n">korrektes_passwort</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Falsches Passwort, bitte erneut versuchen.&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Zugang gewährt.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ubung-kaffeeautomat">
+<h4>Übung: Kaffeeautomat<a class="headerlink" href="#ubung-kaffeeautomat" title="Link to this heading">#</a></h4>
+<p>Ziel ist es, einen Kaffeeautomaten so programmieren, dass er eine Ausgabe gibt, wenn er kein Kaffeepulver mehr hat.</p>
+<p>Gegeben ist eine Füllmenge <code class="docutils literal notranslate"><span class="pre">kaffee_vorrat</span> <span class="pre">=</span> <span class="pre">5</span></code>. Für jede ausgegebene Tasse geht der Kaffee-Vorrat um den Wert 1 zurück.</p>
+<p>Tipp: Suchen Sie einen passenden Assignment Operator aus, der den Vorgang der Reduktion des Kaffee-Vorrats abbildet. <a class="reference external" href="https://www.w3schools.com/python/python_operators.asp">https://www.w3schools.com/python/python_operators.asp</a></p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Lösungsvorschlag</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">kaffee_vorrat</span> <span class="o">=</span> <span class="mi">5</span>  <span class="c1"># Tassen</span>
+
+<span class="k">while</span> <span class="n">kaffee_vorrat</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Eine Tasse Kaffee wird ausgegeben.&quot;</span><span class="p">)</span>
+    <span class="n">kaffee_vorrat</span> <span class="o">-=</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Kaffeemaschine leer. Bitte nachfüllen.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="while-else">
+<h4><code class="docutils literal notranslate"><span class="pre">while</span></code>-<code class="docutils literal notranslate"><span class="pre">else</span></code><a class="headerlink" href="#while-else" title="Link to this heading">#</a></h4>
+<p>Das <code class="docutils literal notranslate"><span class="pre">else</span></code>-Statement wird nach Beendigung der Schleife (ohne <code class="docutils literal notranslate"><span class="pre">break</span></code>) ausgeführt.</p>
+<p>Weitere Infos: Python While Else, <a class="reference external" href="https://www.w3schools.com/python/gloss_python_while_else.asp">https://www.w3schools.com/python/gloss_python_while_else.asp</a></p>
+<section id="id6">
+<h5>Beispiel<a class="headerlink" href="#id6" title="Link to this heading">#</a></h5>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">kaffee_vorrat</span> <span class="o">=</span> <span class="mi">5</span>  <span class="c1"># Tassen</span>
+
+<span class="k">while</span> <span class="n">kaffee_vorrat</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Eine Tasse Kaffee wird ausgegeben.&quot;</span><span class="p">)</span>
+    <span class="n">kaffee_vorrat</span> <span class="o">-=</span> <span class="mi">1</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Kaffeemaschine leer. Bitte nachfüllen.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Eine Tasse Kaffee wird ausgegeben.
+Eine Tasse Kaffee wird ausgegeben.
+Eine Tasse Kaffee wird ausgegeben.
+Eine Tasse Kaffee wird ausgegeben.
+Eine Tasse Kaffee wird ausgegeben.
+Kaffeemaschine leer. Bitte nachfüllen.
+</pre></div>
+</div>
+</div>
+</div>
+<p>Das <code class="docutils literal notranslate"><span class="pre">else</span></code>-Statement wird ausgeführt, nachdem die Bedingung der <code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife <code class="docutils literal notranslate"><span class="pre">False</span></code> (<code class="docutils literal notranslate"><span class="pre">kaffee_vorrat</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>) ist und die <code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife verlassen wird.</p>
+</section>
+</section>
+</section>
+</section>
+<section id="arbeiten-mit-indizes">
+<h2>Arbeiten mit Indizes<a class="headerlink" href="#arbeiten-mit-indizes" title="Link to this heading">#</a></h2>
+<p>Beim Iterieren über Listen kann man über den Index gezielt auf Elemente zugreifen. Ein Index ist die Position eines Elements in einer Liste. Die Zählung beginnt in Python bei 0.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">farben</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;rot&quot;</span><span class="p">,</span> <span class="s2">&quot;grün&quot;</span><span class="p">,</span> <span class="s2">&quot;blau&quot;</span><span class="p">]</span>
+<span class="c1"># Index:     0       1       2</span>
+</pre></div>
+</div>
+<section id="beispiel-while-schleife">
+<h3>Beispiel: <code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife<a class="headerlink" href="#beispiel-while-schleife" title="Link to this heading">#</a></h3>
+<p>Wenn wir mit einer <code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife eine Sequenz durchgehen und auf einzelne Elemente zugreifen wollen, müssen wir diese über den Index holen.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tiere</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Hund&quot;</span><span class="p">,</span> <span class="s2">&quot;Katze&quot;</span><span class="p">,</span> <span class="s2">&quot;Maus&quot;</span><span class="p">]</span>
+<span class="n">index</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">while</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">tiere</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Tier an Position&quot;</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="s2">&quot;ist:&quot;</span><span class="p">,</span> <span class="n">tiere</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+    <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tier an Position 0 ist: Hund
+Tier an Position 1 ist: Katze
+Tier an Position 2 ist: Maus
+</pre></div>
+</div>
+</div>
+</div>
+<p>Wichtig: Der Index muss in der Schleife <strong>hochgezählt</strong> werden (<code class="docutils literal notranslate"><span class="pre">-=1</span></code>)! Nach Konvention wird der Index als <em>i</em> benannt.</p>
+</section>
+</section>
+<section id="verschachtelte-schleifen-nested-loops">
+<h2>Verschachtelte Schleifen (<em>Nested Loops</em>)<a class="headerlink" href="#verschachtelte-schleifen-nested-loops" title="Link to this heading">#</a></h2>
+<p>Schleifen können auch ineinander verschachtelt werden.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">adjectives</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;good&quot;</span><span class="p">,</span> <span class="s2">&quot;bad&quot;</span><span class="p">]</span>
+<span class="n">nouns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;book&quot;</span><span class="p">,</span> <span class="s2">&quot;song&quot;</span><span class="p">,</span> <span class="s2">&quot;habit&quot;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">adj</span> <span class="ow">in</span> <span class="n">adjectives</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">noun</span> <span class="ow">in</span> <span class="n">nouns</span><span class="p">:</span>
+        <span class="n">statement</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;This is a </span><span class="si">{</span><span class="n">adj</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">noun</span><span class="si">}</span><span class="s2">!&quot;</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">statement</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>This is a good book!
+This is a good song!
+This is a good habit!
+This is a bad book!
+This is a bad song!
+This is a bad habit!
+</pre></div>
+</div>
+</div>
+</div>
+<section id="ubung">
+<h3>Übung<a class="headerlink" href="#ubung" title="Link to this heading">#</a></h3>
+<p>Gegeben sind Listen mit Reihen und Sitznummern. Um einen Plan aller Sitze zu erstellen, sollen alle möglichen Benennungen von Reihen und Sitznummern generiert werden. Geben Sie alle Sitznummern (nach dem Prinzip “Platz A1”) aus.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">reihen</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="s2">&quot;C&quot;</span><span class="p">]</span>
+<span class="n">sitze</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Lösung</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">reihen</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="s2">&quot;C&quot;</span><span class="p">]</span>
+<span class="n">sitze</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">reihe</span> <span class="ow">in</span> <span class="n">reihen</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">sitz</span> <span class="ow">in</span> <span class="n">sitze</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Platz </span><span class="si">{</span><span class="n">reihe</span><span class="si">}{</span><span class="n">sitz</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+</section>
+<section id="zahlenfolgen-erzeugen-mit-range">
+<h2>Zahlenfolgen erzeugen mit <code class="docutils literal notranslate"><span class="pre">range()</span></code><a class="headerlink" href="#zahlenfolgen-erzeugen-mit-range" title="Link to this heading">#</a></h2>
+<p>Die Funktion <code class="docutils literal notranslate"><span class="pre">range()</span></code> erzeugt eine Folge von Ganzzahlen, die häufig in Schleifen verwendet wird. Sie ist speichersparend, da <code class="docutils literal notranslate"><span class="pre">range()</span></code> die Zahlen nicht als Liste speichert, sondern sie bei Bedarf erzeugt (= <em>Iterator</em>).</p>
+<section id="syntax">
+<h3>Syntax<a class="headerlink" href="#syntax" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">range</span><span class="p">(</span><span class="n">stop</span><span class="p">)</span>
+<span class="nb">range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">)</span>
+<span class="nb">range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">start</span></code> – erste Zahl der Folge (inklusive, Standard: 0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stop</span></code> – Endwert (exklusiv, d. h. die Folge geht bis stop-1)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">step</span></code> – Schrittweite (Standard: 1)</p></li>
+</ul>
+</section>
+<section id="beispiele">
+<h3>Beispiele<a class="headerlink" href="#beispiele" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 0 bis 4</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="c1"># Ausgabe: 0 1 2 3 4</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;------------&quot;</span><span class="p">)</span>
+
+<span class="c1"># 2 bis 5</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="c1"># Ausgabe: 2 3 4 5</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;------------&quot;</span><span class="p">)</span>
+
+<span class="c1"># 1 bis 10, nur gerade Zahlen</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="c1"># Ausgabe: 2 4 6 8 10</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0
+1
+2
+3
+4
+------------
+2
+3
+4
+5
+------------
+2
+4
+6
+8
+10
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">reihen</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="s2">&quot;C&quot;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">reihe</span> <span class="ow">in</span> <span class="n">reihen</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">sitz</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>  <span class="c1"># statt [1, 2, 3, 4]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Platz </span><span class="si">{</span><span class="n">reihe</span><span class="si">}{</span><span class="n">sitz</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Platz A1
+Platz A2
+Platz A3
+Platz A4
+Platz B1
+Platz B2
+Platz B3
+Platz B4
+Platz C1
+Platz C2
+Platz C3
+Platz C4
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="zusammenfassung">
+<h2>Zusammenfassung<a class="headerlink" href="#zusammenfassung" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Kontrollstrukturen <strong>steuern den Ablauf</strong> eines Programms</p></li>
+<li><p>Kontrollstrukturen <strong>bestimmen, ob, wann und wie oft</strong> ein Block ausgeführt wird</p></li>
+<li><p><strong>Bedingungen</strong> (<code class="docutils literal notranslate"><span class="pre">if</span></code>, <code class="docutils literal notranslate"><span class="pre">elif</span></code>, <code class="docutils literal notranslate"><span class="pre">else</span></code>) steuern Entscheidungen im Programm</p></li>
+<li><p><strong>Schleifen</strong> durchlaufen Sequenzen (z. B. Liste)</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">for</span></code>-Schleife: durchläuft eine Sequenz vollständig</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife: wiederholt, solange eine Bedingung wahr ist</p></li>
+<li><p>Zusätzliche Steuerbefehle: <code class="docutils literal notranslate"><span class="pre">break</span></code>(beendet die Schleife sofort) und <code class="docutils literal notranslate"><span class="pre">continue</span></code>(überspringt den aktuellen Durchlauf)</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./grundkonzepte_und_programmstruktur"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="5-funktionen.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Funktionen</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="7-fehlerbehandlung.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Fehlerbehandlung</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bedingungen">Bedingungen</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bedingte-anweisungen-mit-if">Bedingte Anweisungen mit <code class="docutils literal notranslate"><span class="pre">if</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#grundstruktur">Grundstruktur</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel">Beispiel</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#if-mit-else"><code class="docutils literal notranslate"><span class="pre">if</span></code> mit <code class="docutils literal notranslate"><span class="pre">else</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mehrere-bedingungen-mit-elif">Mehrere Bedingungen mit <code class="docutils literal notranslate"><span class="pre">elif</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#schleifen">Schleifen</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#for-schleifen"><code class="docutils literal notranslate"><span class="pre">for</span></code>-Schleifen</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Grundstruktur</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Beispiel</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ubungen">Übungen</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#break-und-continue"><code class="docutils literal notranslate"><span class="pre">break</span></code> und <code class="docutils literal notranslate"><span class="pre">continue</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-mit-break">Beispiel mit <code class="docutils literal notranslate"><span class="pre">break</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-mit-continue">Beispiel mit <code class="docutils literal notranslate"><span class="pre">continue</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ubungen-zu-break-und-continue">Übungen zu break und continue</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#while-schleifen">while-Schleifen</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Grundstruktur</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Beispiel</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#nutzer-eingabe-mit-input">Nutzer-Eingabe mit <code class="docutils literal notranslate"><span class="pre">input()</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Beispiel</a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ubung-kaffeeautomat">Übung: Kaffeeautomat</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#while-else"><code class="docutils literal notranslate"><span class="pre">while</span></code>-<code class="docutils literal notranslate"><span class="pre">else</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Beispiel</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arbeiten-mit-indizes">Arbeiten mit Indizes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-while-schleife">Beispiel: <code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verschachtelte-schleifen-nested-loops">Verschachtelte Schleifen (<em>Nested Loops</em>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ubung">Übung</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zahlenfolgen-erzeugen-mit-range">Zahlenfolgen erzeugen mit <code class="docutils literal notranslate"><span class="pre">range()</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#syntax">Syntax</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiele">Beispiele</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zusammenfassung">Zusammenfassung</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a>
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

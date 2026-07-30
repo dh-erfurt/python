@@ -1,0 +1,4 @@
+# Zitierte Literatur
+
+```{bibliography}
+```
