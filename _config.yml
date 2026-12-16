@@ -2,8 +2,10 @@
 # Learn more at https://jupyterbook.org/customize/config.html
 
 author: <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a> 
-copyright: "2025"
+copyright: "2025–2026"
 title: "Python"
+
+only_build_toc_files: true
 
 # Force re-execution of notebooks on each build.
 # See https://jupyterbook.org/content/execute.html
@@ -22,7 +24,9 @@ bibtex_bibfiles:
   
 # Information about where the book exists on the web
 repository:
-  url: https://github.com/dh-erfurt/default-jupyterbook  # Online location of your book (change this to your GitHub repository link)
+  url: https://github.com/dh-erfurt/python
+  path_to_book: ""
+  branch: main
   
 # Add GitHub buttons to your book
 # See https://jupyterbook.org/customize/config.html#add-a-link-to-your-repository
@@ -43,11 +47,15 @@ sphinx:
   extra_extensions:
     # This is to work around the bug of no syntax highlighting
     - "IPython.sphinxext.ipython_console_highlighting"
+    # Tooltips beim Überfahren von Links, u. a. für Abkürzungen
+    - "sphinx_tippy"
   config:
     numfig: true
-    html_js_files:
-      # This is for plotly to work
-      - https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js
+    tippy_enable_wikitips: false
+    tippy_enable_doitips: false
+    # Mehrere Kapitel zitieren dieselbe Literatur in ihrer eigenen Literaturliste.
+    suppress_warnings:
+      - bibtex.duplicate_citation
 
 ## für das logo und den titel und den github repo button gleichzeitig
     #html_theme_options:

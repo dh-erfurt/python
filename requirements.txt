@@ -1,7 +1,2 @@
-jupyter-book
-ipython3
-matplotlib
-numpy
-pandas
-plotly
-seaborn
+jupyter-book>=1.0,<2
+sphinx-tippy
