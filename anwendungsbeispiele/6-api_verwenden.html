@@ -60,7 +60,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/anwendungsbeispiele/6-api_verwenden.a3d83b09-b89a-4d5c-901e-b270d91c8723.js"></script>
+    <script defer="defer" src="../_static/tippy/anwendungsbeispiele/6-api_verwenden.306d64b2-dd1d-4725-b696-090bf87ccdae.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'anwendungsbeispiele/6-api_verwenden';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -234,6 +234,7 @@
 <li class="toctree-l1"><a class="reference internal" href="5-tabellarische_daten_visualisieren.html">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">APIs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="7-webscraping.html">Webscraping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="8-praxisprojekt_buecherregal.html">Praxisprojekt: Digitales Bücherregal</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
 <ul class="nav bd-sidenav">
@@ -443,6 +444,7 @@ document.write(`
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel">Beispiel</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zugang-und-beispiele-fur-apis">Zugang und Beispiele für APIs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-normdaten-der-gnd-abfragen">Beispiel: Normdaten der GND abfragen</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aufgaben">Aufgaben</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen">Weiterführende Informationen</a></li>
 </ul>
@@ -588,27 +590,63 @@ document.write(`
 <tr class="row-odd"><td><p>Europeana API</p></td>
 <td><p>Kulturelle Objekte, Sammlungen, Metadaten</p></td>
 </tr>
-<tr class="row-even"><td><p>Oxford Dictionaries API</p></td>
+<tr class="row-even"><td><p>lobid-gnd</p></td>
+<td><p>Normdaten der Gemeinsamen Normdatei (GND)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Deutsche Digitale Bibliothek API</p></td>
+<td><p>Metadaten aus deutschen Kultur- und Wissenseinrichtungen</p></td>
+</tr>
+<tr class="row-even"><td><p>Wikidata Query Service</p></td>
+<td><p>Abfrage strukturierter Daten mit SPARQL</p></td>
+</tr>
+<tr class="row-odd"><td><p>Oxford Dictionaries API</p></td>
 <td><p>Wörterbuch, Definitionen, Übersetzungen</p></td>
 </tr>
-<tr class="row-odd"><td><p>Project Gutenberg API</p></td>
+<tr class="row-even"><td><p>Project Gutenberg API</p></td>
 <td><p>Zugriff auf freie literarische Werke</p></td>
 </tr>
-<tr class="row-even"><td><p>Open Library API</p></td>
+<tr class="row-odd"><td><p>Open Library API</p></td>
 <td><p>Buchdaten, Metadaten, Autor*innen</p></td>
 </tr>
-<tr class="row-odd"><td><p>World Bank API</p></td>
+<tr class="row-even"><td><p>World Bank API</p></td>
 <td><p>Wirtschaftsdaten, Statistiken</p></td>
 </tr>
-<tr class="row-even"><td><p>PokéAPI</p></td>
+<tr class="row-odd"><td><p>PokéAPI</p></td>
 <td><p>Pokémon-Daten</p></td>
 </tr>
-<tr class="row-odd"><td><p>Open Brewery DB</p></td>
+<tr class="row-even"><td><p>Open Brewery DB</p></td>
 <td><p>Brauereidaten</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+</section>
+<section id="beispiel-normdaten-der-gnd-abfragen">
+<h2>Beispiel: Normdaten der GND abfragen<a class="headerlink" href="#beispiel-normdaten-der-gnd-abfragen" title="Link to this heading">#</a></h2>
+<p>Für die Geschichtswissenschaft sind vor allem Schnittstellen von Bibliotheken, Archiven und Museen interessant. Die <a class="reference external" href="https://lobid.org/gnd/api">lobid-gnd-API</a> des Hochschulbibliothekszentrums des Landes Nordrhein-Westfalen stellt die Einträge der Gemeinsamen Normdatei (<a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-GND"><span class="xref std std-term">GND</span></a>) frei und ohne API-Key bereit. Das folgende Beispiel sucht nach Orten mit dem Namen Erfurt und ruft anschließend einen einzelnen Eintrag ab:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="c1"># Suche nach Orten</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://lobid.org/gnd/search&quot;</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;q&quot;</span><span class="p">:</span> <span class="s2">&quot;Erfurt&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;filter&quot;</span><span class="p">:</span> <span class="s2">&quot;type:PlaceOrGeographicName&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;format&quot;</span><span class="p">:</span> <span class="s2">&quot;json&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;size&quot;</span><span class="p">:</span> <span class="mi">3</span>
+<span class="p">}</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">)</span>
+<span class="n">daten</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Treffer insgesamt:&quot;</span><span class="p">,</span> <span class="n">daten</span><span class="p">[</span><span class="s2">&quot;totalItems&quot;</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">eintrag</span> <span class="ow">in</span> <span class="n">daten</span><span class="p">[</span><span class="s2">&quot;member&quot;</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">eintrag</span><span class="p">[</span><span class="s2">&quot;gndIdentifier&quot;</span><span class="p">],</span> <span class="n">eintrag</span><span class="p">[</span><span class="s2">&quot;preferredName&quot;</span><span class="p">])</span>
+
+<span class="c1"># Einzelnen Eintrag über seine GND-Nummer abrufen</span>
+<span class="n">gotha</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;https://lobid.org/gnd/4021652-4.json&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gotha</span><span class="p">[</span><span class="s2">&quot;preferredName&quot;</span><span class="p">],</span> <span class="n">gotha</span><span class="p">[</span><span class="s2">&quot;variantName&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Die Antwort ist ein JSON-Objekt. Welche Felder es enthält, zeigt die <a class="reference external" href="https://lobid.org/gnd/api">Dokumentation der API</a> oder ein Blick auf die Antwort im Browser. Weitere Schnittstellen für historische Daten und die Formate, in denen sie Daten liefern, stellen die Kapitel <a class="reference external" href="https://dh-erfurt.github.io/digital-history/praxis/apis.html">APIs</a> und <a class="reference external" href="https://dh-erfurt.github.io/digital-history/praxis/formate.html">Formate</a> der <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-OER"><span class="xref std std-term">OER</span></a> Digital History vor.</p>
 </section>
 <section id="aufgaben">
 <h2>Aufgaben<a class="headerlink" href="#aufgaben" title="Link to this heading">#</a></h2>
@@ -744,6 +782,7 @@ document.write(`
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel">Beispiel</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zugang-und-beispiele-fur-apis">Zugang und Beispiele für APIs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-normdaten-der-gnd-abfragen">Beispiel: Normdaten der GND abfragen</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aufgaben">Aufgaben</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen">Weiterführende Informationen</a></li>
 </ul>

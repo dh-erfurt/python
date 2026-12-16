@@ -60,7 +60,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/grundkonzepte_und_programmstruktur/3-datenstrukturen.55d82647-3710-4926-a517-d7cbb6797c69.js"></script>
+    <script defer="defer" src="../_static/tippy/grundkonzepte_und_programmstruktur/3-datenstrukturen.0febdf51-0d04-4110-947b-c6a4b8ca043f.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'grundkonzepte_und_programmstruktur/3-datenstrukturen';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -234,6 +234,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/5-tabellarische_daten_visualisieren.html">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/6-api_verwenden.html">APIs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/7-webscraping.html">Webscraping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/8-praxisprojekt_buecherregal.html">Praxisprojekt: Digitales Bücherregal</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
 <ul class="nav bd-sidenav">
@@ -668,10 +669,20 @@ Wenn man einen String erweitern will, muss man einen neuen String erzeugen.</p>
 </section>
 <section id="beispiel">
 <h3>Beispiel<a class="headerlink" href="#beispiel" title="Link to this heading">#</a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">koordinaten</span> <span class="o">=</span> <span class="p">(</span><span class="mf">50.978056</span><span class="p">,</span> <span class="mf">11.029167</span><span class="p">)</span>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">koordinaten</span> <span class="o">=</span> <span class="p">(</span><span class="mf">50.978056</span><span class="p">,</span> <span class="mf">11.029167</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Breitengrad:&quot;</span><span class="p">,</span> <span class="n">koordinaten</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Längengrad:&quot;</span><span class="p">,</span> <span class="n">koordinaten</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 </pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Breitengrad: 50.978056
+Längengrad: 11.029167
+</pre></div>
+</div>
+</div>
 </div>
 </section>
 <section id="verwendung">
@@ -703,9 +714,13 @@ Wenn man einen String erweitern will, muss man einen neuen String erzeugen.</p>
 <p>Ein Set ist eine ungeordnete Sammlung von <strong>einzigartigen</strong> Werten.</p>
 <section id="deklaration">
 <h3>Deklaration<a class="headerlink" href="#deklaration" title="Link to this heading">#</a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">set1</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">}</span>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">set1</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">}</span>
 <span class="n">set2</span> <span class="o">=</span> <span class="p">{</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">}</span>
 </pre></div>
+</div>
+</div>
 </div>
 </section>
 <section id="id3">
@@ -731,22 +746,49 @@ Wenn man einen String erweitern will, muss man einen neuen String erzeugen.</p>
 <section id="vereinigen-von-mehreren-sets">
 <h4>Vereinigen von mehreren Sets<a class="headerlink" href="#vereinigen-von-mehreren-sets" title="Link to this heading">#</a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">set1</span> <span class="pre">|</span> <span class="pre">set2</span></code> vereinigt zwei Mengen.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">set1</span> <span class="o">=</span> <span class="p">{</span><span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">}</span>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">set1</span> <span class="o">=</span> <span class="p">{</span><span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">}</span>
 <span class="n">set2</span> <span class="o">=</span> <span class="p">{</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">}</span>
     
 <span class="n">vereinigtes_set</span> <span class="o">=</span> <span class="n">set1</span> <span class="o">|</span> <span class="n">set2</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">vereinigtes_set</span><span class="p">)</span>
 </pre></div>
 </div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{1, 2, 3, 4, 5, 9}
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 <section id="schnittmenge-gemeinsame-elemente-eines-sets">
 <h4>Schnittmenge (gemeinsame Elemente eines Sets):<a class="headerlink" href="#schnittmenge-gemeinsame-elemente-eines-sets" title="Link to this heading">#</a></h4>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">set1</span> <span class="o">&amp;</span> <span class="n">set2</span>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">set1</span> <span class="o">&amp;</span> <span class="n">set2</span>
 </pre></div>
 </div>
-<p>Alternative Notation mit <code class="docutils literal notranslate"><span class="pre">intersection()</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">set1</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">set2</span><span class="p">)</span>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{3, 4}
 </pre></div>
+</div>
+</div>
+</div>
+<p>Alternative Notation mit <code class="docutils literal notranslate"><span class="pre">intersection()</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">set1</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">set2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{3, 4}
+</pre></div>
+</div>
+</div>
 </div>
 </section>
 <section id="differenz-elemente-die-nur-in-set1-sind">
@@ -808,10 +850,14 @@ In ein Set können deshalb nur unveränderliche Werte aufgenommen werden, etwa Z
 <section id="elemente-in-sets">
 <h3>Elemente in Sets<a class="headerlink" href="#elemente-in-sets" title="Link to this heading">#</a></h3>
 <p>Ein Set kann enthalten: Zahlen (<code class="docutils literal notranslate"><span class="pre">int</span></code>, <code class="docutils literal notranslate"><span class="pre">float</span></code>), Strings, Tupel</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">zahlen_set</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">}</span>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">zahlen_set</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">}</span>
 <span class="n">text_set</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Apfel&quot;</span><span class="p">,</span> <span class="s2">&quot;Banane&quot;</span><span class="p">,</span> <span class="s2">&quot;Birne&quot;</span><span class="p">}</span>
 <span class="n">gemischtes_set</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Hallo&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)}</span>
 </pre></div>
+</div>
+</div>
 </div>
 </section>
 <section id="ubung-gemeinsamkeiten-finden">
@@ -851,12 +897,16 @@ In ein Set können deshalb nur unveränderliche Werte aufgenommen werden, etwa Z
 <p>Dictionaries speichern Daten als Schlüssel-Wert-Paare (<em>key-value pairs</em>).</p>
 <section id="id5">
 <h3>Notation<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">woerterbuch</span> <span class="o">=</span> <span class="p">{</span>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">woerterbuch</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">&quot;Haus&quot;</span><span class="p">:</span> <span class="s2">&quot;house&quot;</span><span class="p">,</span>
     <span class="s2">&quot;Baum&quot;</span><span class="p">:</span> <span class="s2">&quot;tree&quot;</span><span class="p">,</span>
     <span class="s2">&quot;Auto&quot;</span><span class="p">:</span> <span class="s2">&quot;car&quot;</span>
 <span class="p">}</span>
 </pre></div>
+</div>
+</div>
 </div>
 </section>
 <section id="id6">
@@ -871,8 +921,17 @@ In ein Set können deshalb nur unveränderliche Werte aufgenommen werden, etwa Z
 <section id="auf-ein-element-in-einem-dictionary-zugreifen">
 <h3>Auf ein Element in einem Dictionary zugreifen<a class="headerlink" href="#auf-ein-element-in-einem-dictionary-zugreifen" title="Link to this heading">#</a></h3>
 <p>Zugriff über Schlüssel:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">woerterbuch</span><span class="p">[</span><span class="s2">&quot;Baum&quot;</span><span class="p">])</span>  <span class="c1"># Ausgabe: tree</span>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">woerterbuch</span><span class="p">[</span><span class="s2">&quot;Baum&quot;</span><span class="p">])</span>  <span class="c1"># Ausgabe: tree</span>
 </pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>tree
+</pre></div>
+</div>
+</div>
 </div>
 <p>Weitere Informationen zu Dictionaries finden sich hier: Python Dictionaries, <a class="reference external" href="https://www.w3schools.com/python/python_dictionaries.asp">https://www.w3schools.com/python/python_dictionaries.asp</a>, sowie in der <a class="reference external" href="https://docs.python.org/3/tutorial/datastructures.html#dictionaries">Python-Dokumentation</a></p>
 </section>

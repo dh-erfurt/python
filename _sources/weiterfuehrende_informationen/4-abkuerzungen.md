@@ -15,6 +15,9 @@ CSS
 CSV
   Comma-Separated Values, Textformat für tabellarische Daten, deren Werte durch Kommas getrennt sind (vgl. [Dateiverarbeitung](../anwendungsbeispiele/2-dateiverarbeitung.ipynb))
 
+GND
+  Gemeinsame Normdatei, von der Deutschen Nationalbibliothek und weiteren Einrichtungen gepflegte Normdatei für Personen, Körperschaften, Orte, Werke und Sachbegriffe (vgl. [APIs](../anwendungsbeispiele/6-api_verwenden.ipynb))
+
 HTML
   Hypertext Markup Language, Auszeichnungssprache für die Struktur von Webseiten
 

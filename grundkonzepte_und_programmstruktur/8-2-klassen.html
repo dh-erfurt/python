@@ -60,7 +60,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/grundkonzepte_und_programmstruktur/8-2-klassen.e7bfd270-b56d-4b13-87de-1504b89ef69b.js"></script>
+    <script defer="defer" src="../_static/tippy/grundkonzepte_und_programmstruktur/8-2-klassen.93785f8d-7f67-4b0e-a09d-86e333fdf8e9.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'grundkonzepte_und_programmstruktur/8-2-klassen';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -234,6 +234,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/5-tabellarische_daten_visualisieren.html">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/6-api_verwenden.html">APIs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/7-webscraping.html">Webscraping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/8-praxisprojekt_buecherregal.html">Praxisprojekt: Digitales Bücherregal</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
 <ul class="nav bd-sidenav">
@@ -502,12 +503,25 @@ Welche Methoden hat ein Bankkonto? (Welche Aktion kann man auf/mit einem Bankkon
 <section id="objekt-erstellen-und-werte-ausgeben">
 <h3>Objekt erstellen und Werte ausgeben<a class="headerlink" href="#objekt-erstellen-und-werte-ausgeben" title="Link to this heading">#</a></h3>
 <p>Erstellen eines neuen Objekts:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mein_konto</span> <span class="o">=</span> <span class="n">Bankkonto</span><span class="p">(</span><span class="s2">&quot;DE1234567890&quot;</span><span class="p">,</span> <span class="s2">&quot;Max Mustermann&quot;</span><span class="p">)</span>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mein_konto</span> <span class="o">=</span> <span class="n">Bankkonto</span><span class="p">(</span><span class="s2">&quot;DE1234567890&quot;</span><span class="p">,</span> <span class="s2">&quot;Max Mustermann&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
+</div>
+</div>
 <p>Zugriff auf die einzelnen Werte eines Objekts:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">mein_konto</span><span class="o">.</span><span class="n">inhaber</span><span class="p">)</span>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">mein_konto</span><span class="o">.</span><span class="n">inhaber</span><span class="p">)</span>
 </pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Max Mustermann
+</pre></div>
+</div>
+</div>
 </div>
 <p>⚠️ Wichtig</p>
 <ul class="simple">
