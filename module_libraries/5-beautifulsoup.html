@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f9176c64" />
@@ -58,8 +58,10 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+    <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+    <script defer="defer" src="../_static/tippy/module_libraries/5-beautifulsoup.017b7f02-79bb-4ff1-b42a-5c402571bb2d.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'module_libraries/5-beautifulsoup';</script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Eingabe und Ausgabe" href="../anwendungsbeispiele/1-eingabe_und_ausgabe.html" />
@@ -171,7 +173,7 @@
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../home.html">
-                    Home: OER Python
+                    Einführung in die Programmierung mit Python
                 </a>
             </li>
         </ul>
@@ -187,9 +189,10 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Hintergründe</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/1-programmiersprache.html">Die Programmiersprache Python</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Entwicklung Programmiersprachen und Rechenmaschinen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Überblick zur Entwicklung von Rechenmaschinen und Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -232,8 +235,10 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Zitierte Literatur</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html">Webressourcen und Bücher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Bibliografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/3-abbildungsverzeichnis.html">Abbildungsverzeichnis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html">Abkürzungen</a></li>
 </ul>
 
     </div>
@@ -288,7 +293,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook" target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -305,7 +310,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook/issues/new?title=Issue%20on%20page%20%2Fmodule_libraries/5-beautifulsoup.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python/issues/new?title=Issue%20on%20page%20%2Fmodule_libraries/5-beautifulsoup.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -446,8 +451,8 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="beautifulsoup">
 <h1>BeautifulSoup<a class="headerlink" href="#beautifulsoup" title="Link to this heading">#</a></h1>
-<p><em>BeautifulSoup</em> ist eine Python-Bibliothek zum Parsen von HTML- und XML-Dokumenten.
-Sie wird oft verwendet, um Webseiten zu „scrapen“, d. h. Inhalte automatisiert aus HTML zu extrahieren, falls die Daten nicht über eine API-Schnittstelle zur Verfügung getellt werden.</p>
+<p><em>BeautifulSoup</em> ist eine Python-Bibliothek zum Parsen von <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-HTML"><span class="xref std std-term">HTML</span></a>- und <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-XML"><span class="xref std std-term">XML</span></a>-Dokumenten.
+Sie wird oft verwendet, um Webseiten zu „scrapen“, d. h. Inhalte automatisiert aus HTML zu extrahieren, falls die Daten nicht über eine <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-API"><span class="xref std std-term">API</span></a>-Schnittstelle zur Verfügung gestellt werden.</p>
 <p><em>Parsing</em> bezeichnet hierbei einen Prozess, bei dem ein Algorithmus eine Eingabe (z. B. HTML-Code) analysiert und in eine strukturierte Form (z. B. Baum) konvertiert, die für das Programm leicht durchsuchbar ist. Der <em>Parser</em> erkennt, wo Tags beginnen und enden, wie sie ineinander verschachtelt sind und welche Attribute sie besitzen.</p>
 <p>Darauf basiert auch die grundlegende Funktionsweise von <em>BeautifulSoup</em>: Aus einem HTML- oder XML-Dokument wird zunächst ein <em>Soup</em>-Objekt erstellt, das das gesamte Dokument in einer Baumstruktur (<em>Parse Tree</em>) repräsentiert. Jedes HTML/XML-Element ist als eigener Knoten gespeichert, wodurch das Dokument einfach navigier- und durchsuchbar wird.</p>
 <p>Installiert werden kann die Bibliothek folgendermaßen:</p>
@@ -517,9 +522,9 @@ Sie wird oft verwendet, um Webseiten zu „scrapen“, d. h. Inhalte automatisie
 <span class="s2">&lt;html&gt;</span>
 <span class="s2">&lt;head&gt;&lt;title&gt;Historisches Beispiel&lt;/title&gt;&lt;/head&gt;</span>
 <span class="s2">&lt;body&gt;</span>
-<span class="s2">&lt;h1&gt;Erfurter Nationalversammlung&lt;/h1&gt;</span>
-<span class="s2">&lt;p class=&quot;date&quot;&gt;15. März 1849&lt;/p&gt;</span>
-<span class="s2">&lt;p&gt;Die Nationalversammlung tagte in Erfurt und diskutierte die deutsche Einheit.&lt;/p&gt;</span>
+<span class="s2">&lt;h1&gt;Erfurter Unionsparlament&lt;/h1&gt;</span>
+<span class="s2">&lt;p class=&quot;date&quot;&gt;20. März 1850&lt;/p&gt;</span>
+<span class="s2">&lt;p&gt;Das Unionsparlament tagte vom 20. März bis 29. April 1850 in Erfurt und beriet über eine Verfassung für einen kleindeutschen Bundesstaat.&lt;/p&gt;</span>
 <span class="s2">&lt;a href=&quot;https://de.wikipedia.org/wiki/Erfurter_Unionsparlament&quot;&gt;Mehr Informationen&lt;/a&gt;</span>
 <span class="s2">&lt;/body&gt;</span>
 <span class="s2">&lt;/html&gt;</span>
@@ -551,24 +556,24 @@ Sie wird oft verwendet, um Webseiten zu „scrapen“, d. h. Inhalte automatisie
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">XML-Dokument</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;dokument&gt;</span>
-<span class="w">	</span><span class="nt">&lt;brief</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
-<span class="w">		</span><span class="nt">&lt;patient</span><span class="w"> </span><span class="na">birth=</span><span class="s">&quot;1860&quot;</span><span class="nt">&gt;</span>Maria<span class="w"> </span>N.<span class="nt">&lt;/patient&gt;</span>
-<span class="w">		</span><span class="nt">&lt;sender&gt;</span>Maria<span class="w"> </span>N.<span class="nt">&lt;/sender&gt;</span>
-<span class="w">		</span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">relation=</span><span class="s">&quot;daughter&quot;</span><span class="nt">&gt;</span>Anna<span class="w"> </span>N.<span class="nt">&lt;/recipient&gt;</span>
-<span class="w">		</span><span class="nt">&lt;source</span><span class="w"> </span><span class="na">url=</span><span class="s">&quot;https://deutschestextarchiv.github.io/copadocs/dor_00755_n_f_xxxx_1860_1902-17_pp3/dor_00755_n_pp_ca1902-17.html&quot;</span><span class="nt">&gt;</span>Schiegg,<span class="w"> </span>Markus<span class="w"> </span>(Hg.):<span class="w"> </span>CoPaDocs<span class="w"> </span>–<span class="w"> </span>Korpus<span class="w"> </span>historischer<span class="w"> </span>Patiententexte.<span class="w"> </span><span class="nt">&lt;https:</span><span class="err">//www.deutschestextarchiv.de/copadocs</span><span class="nt">/&gt;</span>.<span class="w"> </span>Quelle<span class="w"> </span>aus:<span class="w"> </span>LWL-Archivamt<span class="w"> </span>für<span class="w"> </span>Westfalen,<span class="w"> </span>Münster<span class="w"> </span>(Best.<span class="w"> </span>653:<span class="w"> </span>Dortmund-Aplerbeck),<span class="w"> </span>Patientenakte<span class="w"> </span>755<span class="w"> </span>(K.<span class="w"> </span>110),<span class="w"> </span>Maria<span class="w"> </span>N.,<span class="w"> </span>Text<span class="w"> </span>von<span class="w"> </span>Maria<span class="w"> </span>N.,<span class="w"> </span>ca.<span class="w"> </span>1902–17.<span class="nt">&lt;/source&gt;</span>
-<span class="w">	</span><span class="nt">&lt;/brief&gt;</span>
-<span class="w">	</span><span class="nt">&lt;brief</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;2&quot;</span><span class="nt">&gt;</span>
-<span class="w">	</span><span class="nt">&lt;patient</span><span class="w"> </span><span class="na">birth=</span><span class="s">&quot;1860&quot;</span><span class="nt">&gt;</span>Maria<span class="w"> </span>N.<span class="nt">&lt;/patient&gt;</span>
-<span class="w">		</span><span class="nt">&lt;sender&gt;</span>Maria<span class="w"> </span>N.<span class="nt">&lt;/sender&gt;</span>
-<span class="w">		</span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">relation=</span><span class="s">&quot;husband&quot;</span><span class="nt">&gt;</span>Wilhelm<span class="w"> </span>N.<span class="nt">&lt;/recipient&gt;</span>
-<span class="w">		</span><span class="nt">&lt;source</span><span class="w"> </span><span class="na">url=</span><span class="s">&quot;https://deutschestextarchiv.github.io/copadocs/dor_00755_n_f_xxxx_1860_1902-17_pp3/dor_00755_n_pp_1903_01_22.html&quot;</span><span class="nt">&gt;</span>Schiegg,<span class="w"> </span>Markus<span class="w"> </span>(Hg.):<span class="w"> </span>CoPaDocs<span class="w"> </span>–<span class="w"> </span>Korpus<span class="w"> </span>historischer<span class="w"> </span>Patiententexte.<span class="w"> </span><span class="nt">&lt;https:</span><span class="err">//www.deutschestextarchiv.de/copadocs</span><span class="nt">/&gt;</span>.<span class="w"> </span>Quelle<span class="w"> </span>aus:<span class="w"> </span>LWL-Archivamt<span class="w"> </span>für<span class="w"> </span>Westfalen,<span class="w"> </span>Münster<span class="w"> </span>(Best.<span class="w"> </span>653:<span class="w"> </span>Dortmund-Aplerbeck),<span class="w"> </span>Patientenakte<span class="w"> </span>755<span class="w"> </span>(K.<span class="w"> </span>110),<span class="w"> </span>Maria<span class="w"> </span>N.,<span class="w"> </span>Text<span class="w"> </span>von<span class="w"> </span>Maria<span class="w"> </span>N.,<span class="w"> </span>22.01.1903.<span class="nt">&lt;/source&gt;</span>
-<span class="w">	</span><span class="nt">&lt;/brief&gt;</span>
-<span class="w">	</span><span class="nt">&lt;brief</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;3&quot;</span><span class="nt">&gt;</span>
-<span class="w">	</span><span class="nt">&lt;patient</span><span class="w"> </span><span class="na">birth=</span><span class="s">&quot;1907-03-07&quot;</span><span class="nt">&gt;</span>Friedrich<span class="w"> </span>V.<span class="nt">&lt;/patient&gt;</span>
-<span class="w">		</span><span class="nt">&lt;sender&gt;</span>Friedrich<span class="w"> </span>V.<span class="nt">&lt;/sender&gt;</span>
-<span class="w">		</span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">relation=</span><span class="s">&quot;mother&quot;</span><span class="nt">&gt;</span>Josefa<span class="w"> </span>M.<span class="nt">&lt;/recipient&gt;</span>
-<span class="w">		</span><span class="nt">&lt;source</span><span class="w"> </span><span class="na">url=</span><span class="s">&quot;https://deutschestextarchiv.github.io/copadocs/kfb_01366_v_m_volksschueler_1907_1918-19_pp1/kfb_01366_v_pp_1918_09_12.html&quot;</span><span class="nt">&gt;</span>Schiegg,<span class="w"> </span>Markus<span class="w"> </span>(Hg.):<span class="w"> </span>CoPaDocs<span class="w"> </span>–<span class="w"> </span>Korpus<span class="w"> </span>historischer<span class="w"> </span>Patiententexte.<span class="w"> </span><span class="nt">&lt;https:</span><span class="err">//www.deutschestextarchiv.de/copadocs</span><span class="nt">/&gt;</span>.<span class="w"> </span>Quelle<span class="w"> </span>aus:<span class="w"> </span>Archiv<span class="w"> </span>des<span class="w"> </span>Bezirkskrankenhauses<span class="w"> </span>Kaufbeuren,<span class="w"> </span>Patientenakte<span class="w"> </span>1366,<span class="w"> </span>Friedrich<span class="w"> </span>V.,<span class="w"> </span>Text<span class="w"> </span>von<span class="w"> </span>Friedrich<span class="w"> </span>V.,<span class="w"> </span>12.09.1918.<span class="nt">&lt;/source&gt;</span>
-<span class="w">	</span><span class="nt">&lt;/brief&gt;</span>
+<span class="w">    </span><span class="nt">&lt;brief</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;patient</span><span class="w"> </span><span class="na">birth=</span><span class="s">&quot;1860&quot;</span><span class="nt">&gt;</span>Maria<span class="w"> </span>N.<span class="nt">&lt;/patient&gt;</span>
+<span class="w">        </span><span class="nt">&lt;sender&gt;</span>Maria<span class="w"> </span>N.<span class="nt">&lt;/sender&gt;</span>
+<span class="w">        </span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">relation=</span><span class="s">&quot;daughter&quot;</span><span class="nt">&gt;</span>Anna<span class="w"> </span>N.<span class="nt">&lt;/recipient&gt;</span>
+<span class="w">        </span><span class="nt">&lt;source</span><span class="w"> </span><span class="na">url=</span><span class="s">&quot;https://deutschestextarchiv.github.io/copadocs/dor_00755_n_f_xxxx_1860_1902-17_pp3/dor_00755_n_pp_ca1902-17.html&quot;</span><span class="nt">&gt;</span>Schiegg,<span class="w"> </span>Markus<span class="w"> </span>(Hg.):<span class="w"> </span>CoPaDocs<span class="w"> </span>–<span class="w"> </span>Korpus<span class="w"> </span>historischer<span class="w"> </span>Patiententexte.<span class="w"> </span>https://www.deutschestextarchiv.de/copadocs/.<span class="w"> </span>Quelle<span class="w"> </span>aus:<span class="w"> </span>LWL-Archivamt<span class="w"> </span>für<span class="w"> </span>Westfalen,<span class="w"> </span>Münster<span class="w"> </span>(Best.<span class="w"> </span>653:<span class="w"> </span>Dortmund-Aplerbeck),<span class="w"> </span>Patientenakte<span class="w"> </span>755<span class="w"> </span>(K.<span class="w"> </span>110),<span class="w"> </span>Maria<span class="w"> </span>N.,<span class="w"> </span>Text<span class="w"> </span>von<span class="w"> </span>Maria<span class="w"> </span>N.,<span class="w"> </span>ca.<span class="w"> </span>1902–17.<span class="nt">&lt;/source&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/brief&gt;</span>
+<span class="w">    </span><span class="nt">&lt;brief</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;2&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;patient</span><span class="w"> </span><span class="na">birth=</span><span class="s">&quot;1860&quot;</span><span class="nt">&gt;</span>Maria<span class="w"> </span>N.<span class="nt">&lt;/patient&gt;</span>
+<span class="w">        </span><span class="nt">&lt;sender&gt;</span>Maria<span class="w"> </span>N.<span class="nt">&lt;/sender&gt;</span>
+<span class="w">        </span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">relation=</span><span class="s">&quot;husband&quot;</span><span class="nt">&gt;</span>Wilhelm<span class="w"> </span>N.<span class="nt">&lt;/recipient&gt;</span>
+<span class="w">        </span><span class="nt">&lt;source</span><span class="w"> </span><span class="na">url=</span><span class="s">&quot;https://deutschestextarchiv.github.io/copadocs/dor_00755_n_f_xxxx_1860_1902-17_pp3/dor_00755_n_pp_1903_01_22.html&quot;</span><span class="nt">&gt;</span>Schiegg,<span class="w"> </span>Markus<span class="w"> </span>(Hg.):<span class="w"> </span>CoPaDocs<span class="w"> </span>–<span class="w"> </span>Korpus<span class="w"> </span>historischer<span class="w"> </span>Patiententexte.<span class="w"> </span>https://www.deutschestextarchiv.de/copadocs/.<span class="w"> </span>Quelle<span class="w"> </span>aus:<span class="w"> </span>LWL-Archivamt<span class="w"> </span>für<span class="w"> </span>Westfalen,<span class="w"> </span>Münster<span class="w"> </span>(Best.<span class="w"> </span>653:<span class="w"> </span>Dortmund-Aplerbeck),<span class="w"> </span>Patientenakte<span class="w"> </span>755<span class="w"> </span>(K.<span class="w"> </span>110),<span class="w"> </span>Maria<span class="w"> </span>N.,<span class="w"> </span>Text<span class="w"> </span>von<span class="w"> </span>Maria<span class="w"> </span>N.,<span class="w"> </span>22.01.1903.<span class="nt">&lt;/source&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/brief&gt;</span>
+<span class="w">    </span><span class="nt">&lt;brief</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;3&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;patient</span><span class="w"> </span><span class="na">birth=</span><span class="s">&quot;1907-03-07&quot;</span><span class="nt">&gt;</span>Friedrich<span class="w"> </span>V.<span class="nt">&lt;/patient&gt;</span>
+<span class="w">        </span><span class="nt">&lt;sender&gt;</span>Friedrich<span class="w"> </span>V.<span class="nt">&lt;/sender&gt;</span>
+<span class="w">        </span><span class="nt">&lt;recipient</span><span class="w"> </span><span class="na">relation=</span><span class="s">&quot;mother&quot;</span><span class="nt">&gt;</span>Josefa<span class="w"> </span>M.<span class="nt">&lt;/recipient&gt;</span>
+<span class="w">        </span><span class="nt">&lt;source</span><span class="w"> </span><span class="na">url=</span><span class="s">&quot;https://deutschestextarchiv.github.io/copadocs/kfb_01366_v_m_volksschueler_1907_1918-19_pp1/kfb_01366_v_pp_1918_09_12.html&quot;</span><span class="nt">&gt;</span>Schiegg,<span class="w"> </span>Markus<span class="w"> </span>(Hg.):<span class="w"> </span>CoPaDocs<span class="w"> </span>–<span class="w"> </span>Korpus<span class="w"> </span>historischer<span class="w"> </span>Patiententexte.<span class="w"> </span>https://www.deutschestextarchiv.de/copadocs/.<span class="w"> </span>Quelle<span class="w"> </span>aus:<span class="w"> </span>Archiv<span class="w"> </span>des<span class="w"> </span>Bezirkskrankenhauses<span class="w"> </span>Kaufbeuren,<span class="w"> </span>Patientenakte<span class="w"> </span>1366,<span class="w"> </span>Friedrich<span class="w"> </span>V.,<span class="w"> </span>Text<span class="w"> </span>von<span class="w"> </span>Friedrich<span class="w"> </span>V.,<span class="w"> </span>12.09.1918.<span class="nt">&lt;/source&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/brief&gt;</span>
 <span class="nt">&lt;/dokument&gt;</span>
 </pre></div>
 </div>
@@ -593,24 +598,24 @@ Sie wird oft verwendet, um Webseiten zu „scrapen“, d. h. Inhalte automatisie
 
 <span class="n">xml_doc</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
 <span class="s2">&lt;dokument&gt;</span>
-<span class="s2">	&lt;brief id=&quot;1&quot;&gt;</span>
-<span class="s2">		&lt;patient birth=&quot;1860&quot;&gt;Maria N.&lt;/patient&gt;</span>
-<span class="s2">		&lt;sender&gt;Maria N.&lt;/sender&gt;</span>
-<span class="s2">		&lt;recipient relation=&quot;daughter&quot;&gt;Anna N.&lt;/recipient&gt;</span>
-<span class="s2">		&lt;source url=&quot;https://deutschestextarchiv.github.io/copadocs/dor_00755_n_f_xxxx_1860_1902-17_pp3/dor_00755_n_pp_ca1902-17.html&quot;&gt;Schiegg, Markus (Hg.): CoPaDocs – Korpus historischer Patiententexte. &lt;https://www.deutschestextarchiv.de/copadocs/&gt;. Quelle aus: LWL-Archivamt für Westfalen, Münster (Best. 653: Dortmund-Aplerbeck), Patientenakte 755 (K. 110), Maria N., Text von Maria N., ca. 1902–17.&lt;/source&gt;</span>
-<span class="s2">	&lt;/brief&gt;</span>
-<span class="s2">	&lt;brief id=&quot;2&quot;&gt;</span>
-<span class="s2">	&lt;patient birth=&quot;1860&quot;&gt;Maria N.&lt;/patient&gt;</span>
-<span class="s2">		&lt;sender&gt;Maria N.&lt;/sender&gt;</span>
-<span class="s2">		&lt;recipient relation=&quot;husband&quot;&gt;Wilhelm N.&lt;/recipient&gt;</span>
-<span class="s2">		&lt;source url=&quot;https://deutschestextarchiv.github.io/copadocs/dor_00755_n_f_xxxx_1860_1902-17_pp3/dor_00755_n_pp_1903_01_22.html&quot;&gt;Schiegg, Markus (Hg.): CoPaDocs – Korpus historischer Patiententexte. &lt;https://www.deutschestextarchiv.de/copadocs/&gt;. Quelle aus: LWL-Archivamt für Westfalen, Münster (Best. 653: Dortmund-Aplerbeck), Patientenakte 755 (K. 110), Maria N., Text von Maria N., 22.01.1903.&lt;/source&gt;</span>
-<span class="s2">	&lt;/brief&gt;</span>
-<span class="s2">	&lt;brief id=&quot;3&quot;&gt;</span>
-<span class="s2">	&lt;patient birth=&quot;1907-03-07&quot;&gt;Friedrich V.&lt;/patient&gt;</span>
-<span class="s2">		&lt;sender&gt;Friedrich V.&lt;/sender&gt;</span>
-<span class="s2">		&lt;recipient relation=&quot;mother&quot;&gt;Josefa M.&lt;/recipient&gt;</span>
-<span class="s2">		&lt;source url=&quot;https://deutschestextarchiv.github.io/copadocs/kfb_01366_v_m_volksschueler_1907_1918-19_pp1/kfb_01366_v_pp_1918_09_12.html&quot;&gt;Schiegg, Markus (Hg.): CoPaDocs – Korpus historischer Patiententexte. &lt;https://www.deutschestextarchiv.de/copadocs/&gt;. Quelle aus: Archiv des Bezirkskrankenhauses Kaufbeuren, Patientenakte 1366, Friedrich V., Text von Friedrich V., 12.09.1918.&lt;/source&gt;</span>
-<span class="s2">	&lt;/brief&gt;</span>
+<span class="s2">    &lt;brief id=&quot;1&quot;&gt;</span>
+<span class="s2">        &lt;patient birth=&quot;1860&quot;&gt;Maria N.&lt;/patient&gt;</span>
+<span class="s2">        &lt;sender&gt;Maria N.&lt;/sender&gt;</span>
+<span class="s2">        &lt;recipient relation=&quot;daughter&quot;&gt;Anna N.&lt;/recipient&gt;</span>
+<span class="s2">        &lt;source url=&quot;https://deutschestextarchiv.github.io/copadocs/dor_00755_n_f_xxxx_1860_1902-17_pp3/dor_00755_n_pp_ca1902-17.html&quot;&gt;Schiegg, Markus (Hg.): CoPaDocs – Korpus historischer Patiententexte. https://www.deutschestextarchiv.de/copadocs/. Quelle aus: LWL-Archivamt für Westfalen, Münster (Best. 653: Dortmund-Aplerbeck), Patientenakte 755 (K. 110), Maria N., Text von Maria N., ca. 1902–17.&lt;/source&gt;</span>
+<span class="s2">    &lt;/brief&gt;</span>
+<span class="s2">    &lt;brief id=&quot;2&quot;&gt;</span>
+<span class="s2">    &lt;patient birth=&quot;1860&quot;&gt;Maria N.&lt;/patient&gt;</span>
+<span class="s2">        &lt;sender&gt;Maria N.&lt;/sender&gt;</span>
+<span class="s2">        &lt;recipient relation=&quot;husband&quot;&gt;Wilhelm N.&lt;/recipient&gt;</span>
+<span class="s2">        &lt;source url=&quot;https://deutschestextarchiv.github.io/copadocs/dor_00755_n_f_xxxx_1860_1902-17_pp3/dor_00755_n_pp_1903_01_22.html&quot;&gt;Schiegg, Markus (Hg.): CoPaDocs – Korpus historischer Patiententexte. https://www.deutschestextarchiv.de/copadocs/. Quelle aus: LWL-Archivamt für Westfalen, Münster (Best. 653: Dortmund-Aplerbeck), Patientenakte 755 (K. 110), Maria N., Text von Maria N., 22.01.1903.&lt;/source&gt;</span>
+<span class="s2">    &lt;/brief&gt;</span>
+<span class="s2">    &lt;brief id=&quot;3&quot;&gt;</span>
+<span class="s2">    &lt;patient birth=&quot;1907-03-07&quot;&gt;Friedrich V.&lt;/patient&gt;</span>
+<span class="s2">        &lt;sender&gt;Friedrich V.&lt;/sender&gt;</span>
+<span class="s2">        &lt;recipient relation=&quot;mother&quot;&gt;Josefa M.&lt;/recipient&gt;</span>
+<span class="s2">        &lt;source url=&quot;https://deutschestextarchiv.github.io/copadocs/kfb_01366_v_m_volksschueler_1907_1918-19_pp1/kfb_01366_v_pp_1918_09_12.html&quot;&gt;Schiegg, Markus (Hg.): CoPaDocs – Korpus historischer Patiententexte. https://www.deutschestextarchiv.de/copadocs/. Quelle aus: Archiv des Bezirkskrankenhauses Kaufbeuren, Patientenakte 1366, Friedrich V., Text von Friedrich V., 12.09.1918.&lt;/source&gt;</span>
+<span class="s2">    &lt;/brief&gt;</span>
 <span class="s2">&lt;/dokument&gt;</span>
 <span class="s2">&quot;&quot;&quot;</span>
 
@@ -741,7 +746,7 @@ By <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a>
 
   <p class="copyright">
     
-      © Copyright 2025.
+      © Copyright 2025–2026.
       <br/>
     
   </p>

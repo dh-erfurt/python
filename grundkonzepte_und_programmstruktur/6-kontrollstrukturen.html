@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f9176c64" />
@@ -58,8 +58,10 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+    <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+    <script defer="defer" src="../_static/tippy/grundkonzepte_und_programmstruktur/6-kontrollstrukturen.82e64db6-9e9b-4d36-bfe0-892ee0ea3ada.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'grundkonzepte_und_programmstruktur/6-kontrollstrukturen';</script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Fehlerbehandlung" href="7-fehlerbehandlung.html" />
@@ -233,8 +235,10 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Zitierte Literatur</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html">Webressourcen und Bücher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Bibliografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/3-abbildungsverzeichnis.html">Abbildungsverzeichnis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html">Abkürzungen</a></li>
 </ul>
 
     </div>
@@ -289,7 +293,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook" target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -306,7 +310,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook/issues/new?title=Issue%20on%20page%20%2Fgrundkonzepte_und_programmstruktur/6-kontrollstrukturen.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python/issues/new?title=Issue%20on%20page%20%2Fgrundkonzepte_und_programmstruktur/6-kontrollstrukturen.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -561,11 +565,7 @@ Der Codeblock unter <code class="docutils literal notranslate"><span class="pre"
 </div>
 </div>
 </div>
-<!--
-ich glaube das Bild macht es verwirrender?
-<p class="cpation">Aktivitätsdiagramm einer if-else-Anweisung, Wikimedia CC0</p>
-
-![bg left 90%](../bilder/if-else.png)--></section>
+</section>
 <section id="mehrere-bedingungen-mit-elif">
 <h3>Mehrere Bedingungen mit <code class="docutils literal notranslate"><span class="pre">elif</span></code><a class="headerlink" href="#mehrere-bedingungen-mit-elif" title="Link to this heading">#</a></h3>
 <p>Wenn mehr als zwei Fälle unterschieden werden sollen, verwendet man <code class="docutils literal notranslate"><span class="pre">elif</span></code> (= <em>else if</em>).</p>
@@ -667,13 +667,10 @@ green
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Lösung Übung 3</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;red&quot;</span><span class="p">,</span> <span class="s2">&quot;blue&quot;</span><span class="p">,</span> <span class="s2">&quot;green&quot;</span><span class="p">,</span> <span class="s2">&quot;yellow&quot;</span><span class="p">,</span> <span class="s2">&quot;orange&quot;</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">woerter</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Apfel&quot;</span><span class="p">,</span> <span class="s2">&quot;Banane&quot;</span><span class="p">,</span> <span class="s2">&quot;Kirsche&quot;</span><span class="p">,</span> <span class="s2">&quot;Pflaume&quot;</span><span class="p">]</span>
 
-<span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">colors</span><span class="p">:</span> 
-    <span class="nb">print</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">color</span> <span class="o">==</span> <span class="s2">&quot;yellow&quot;</span><span class="p">:</span>
-        <span class="k">break</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Schleife beendet&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">wort</span> <span class="ow">in</span> <span class="n">woerter</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">wort</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -745,7 +742,7 @@ Schleife beendet
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Übung 1 Lösung</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">woerter</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Hallo&quot;</span><span class="p">,</span> <span class="s2">&quot;Du&quot;</span><span class="p">,</span> <span class="s2">&quot;Stopp&quot;</span><span class="p">,</span> <span class="s2">&quot;Wie&quot;</span><span class="p">,</span> <span class="s2">&quot;geht&quot;</span><span class="p">,</span> <span class="s2">&quot;es&quot;</span><span class="p">,</span> <span class="s2">&quot;Dir&quot;</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">woerter</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Hallo&quot;</span><span class="p">,</span> <span class="s2">&quot;Stopp&quot;</span><span class="p">,</span> <span class="s2">&quot;wie&quot;</span><span class="p">,</span> <span class="s2">&quot;geht&quot;</span><span class="p">,</span> <span class="s2">&quot;es&quot;</span><span class="p">,</span> <span class="s2">&quot;Dir&quot;</span><span class="p">]</span>
 
 <span class="k">for</span> <span class="n">wort</span> <span class="ow">in</span> <span class="n">woerter</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">wort</span> <span class="o">==</span> <span class="s2">&quot;Stopp&quot;</span><span class="p">:</span>
@@ -909,7 +906,7 @@ Tier an Position 2 ist: Maus
 </div>
 </div>
 </div>
-<p>Wichtig: Der Index muss in der Schleife <strong>hochgezählt</strong> werden (<code class="docutils literal notranslate"><span class="pre">-=1</span></code>)! Nach Konvention wird der Index als <em>i</em> benannt.</p>
+<p>Wichtig: Der Index muss in der Schleife <strong>hochgezählt</strong> werden (<code class="docutils literal notranslate"><span class="pre">+=</span> <span class="pre">1</span></code>)! Häufig wird der Index kurz <code class="docutils literal notranslate"><span class="pre">i</span></code> genannt.</p>
 </section>
 </section>
 <section id="verschachtelte-schleifen-nested-loops">
@@ -961,7 +958,7 @@ This is a bad habit!
 </section>
 <section id="zahlenfolgen-erzeugen-mit-range">
 <h2>Zahlenfolgen erzeugen mit <code class="docutils literal notranslate"><span class="pre">range()</span></code><a class="headerlink" href="#zahlenfolgen-erzeugen-mit-range" title="Link to this heading">#</a></h2>
-<p>Die Funktion <code class="docutils literal notranslate"><span class="pre">range()</span></code> erzeugt eine Folge von Ganzzahlen, die häufig in Schleifen verwendet wird. Sie ist speichersparend, da <code class="docutils literal notranslate"><span class="pre">range()</span></code> die Zahlen nicht als Liste speichert, sondern sie bei Bedarf erzeugt (= <em>Iterator</em>).</p>
+<p>Die Funktion <code class="docutils literal notranslate"><span class="pre">range()</span></code> erzeugt eine Folge von Ganzzahlen, die häufig in Schleifen verwendet wird. Sie ist speichersparend, da <code class="docutils literal notranslate"><span class="pre">range()</span></code> die Zahlen nicht als Liste speichert, sondern sie bei Bedarf erzeugt (ein sogenanntes <em>Iterable</em>).</p>
 <section id="syntax">
 <h3>Syntax<a class="headerlink" href="#syntax" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">range</span><span class="p">(</span><span class="n">stop</span><span class="p">)</span>
@@ -1208,7 +1205,7 @@ By <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a>
 
   <p class="copyright">
     
-      © Copyright 2025.
+      © Copyright 2025–2026.
       <br/>
     
   </p>

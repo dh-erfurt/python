@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f9176c64" />
@@ -58,8 +58,10 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+    <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+    <script defer="defer" src="../_static/tippy/anwendungsbeispiele/1-eingabe_und_ausgabe.4a26e839-e365-4495-9c58-75135a3110bb.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'anwendungsbeispiele/1-eingabe_und_ausgabe';</script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Dateiverarbeitung: Dateien lesen/schreiben" href="2-dateiverarbeitung.html" />
@@ -171,7 +173,7 @@
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../home.html">
-                    Home: OER Python
+                    Einführung in die Programmierung mit Python
                 </a>
             </li>
         </ul>
@@ -187,9 +189,10 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Hintergründe</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/1-programmiersprache.html">Die Programmiersprache Python</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Entwicklung Programmiersprachen und Rechenmaschinen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Überblick zur Entwicklung von Rechenmaschinen und Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -232,8 +235,10 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Zitierte Literatur</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html">Webressourcen und Bücher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Bibliografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/3-abbildungsverzeichnis.html">Abbildungsverzeichnis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html">Abkürzungen</a></li>
 </ul>
 
     </div>
@@ -288,7 +293,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook" target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -305,7 +310,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook/issues/new?title=Issue%20on%20page%20%2Fanwendungsbeispiele/1-eingabe_und_ausgabe.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python/issues/new?title=Issue%20on%20page%20%2Fanwendungsbeispiele/1-eingabe_und_ausgabe.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -492,7 +497,7 @@ Nina
 <p>Neben der Ausgabe von Informationen mittels <code class="docutils literal notranslate"><span class="pre">print()</span></code> bietet Python auch eine Funktion an, um mit Usern zu interagieren und sie zu einer Dateneingabe aufzufordern.</p>
 <p>Mit der Funktion <code class="docutils literal notranslate"><span class="pre">input()</span></code> kann Text des Users eingelesen werden. Der eingegebene Wert wird als String zurückgegeben. Das bedeutet auch, dass Zahlen ggf. mit <code class="docutils literal notranslate"><span class="pre">int()</span></code> oder <code class="docutils literal notranslate"><span class="pre">float()</span></code> konvertiert werden müssen.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Wie heißen Sie?&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hallo,&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="s2">&quot;, schön, dass Sie da sind!&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hallo, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">, schön, dass Sie da sind!&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 <section id="beispiel">
@@ -507,16 +512,18 @@ Nina
 </section>
 <section id="aufgabe">
 <h2>Aufgabe<a class="headerlink" href="#aufgabe" title="Link to this heading">#</a></h2>
-<p>Fragen Sie den User nach seinem Geburtsjahr und seinem Namen. Geben Sie seinen Namen und sein Alter aus.</p>
+<p>Fragen Sie nach Name und Geburtsjahr und geben Sie Name und Alter aus.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Lösung</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Benutzer nach Name und Geburtsjahr fragen</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+
+<span class="c1"># Nach Name und Geburtsjahr fragen</span>
 <span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Wie heißt du? &quot;</span><span class="p">)</span>
 <span class="n">geburtsjahr</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;In welchem Jahr bist du geboren? &quot;</span><span class="p">))</span>
 
 <span class="c1"># Alter berechnen (hier wird vereinfacht angenommen, dass der Geburtstag schon war)</span>
-<span class="n">aktuelles_jahr</span> <span class="o">=</span> <span class="mi">2025</span>
+<span class="n">aktuelles_jahr</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span><span class="o">.</span><span class="n">year</span>
 <span class="n">alter</span> <span class="o">=</span> <span class="n">aktuelles_jahr</span> <span class="o">-</span> <span class="n">geburtsjahr</span>
 
 <span class="c1"># Ausgabe</span>
@@ -617,7 +624,7 @@ By <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a>
 
   <p class="copyright">
     
-      © Copyright 2025.
+      © Copyright 2025–2026.
       <br/>
     
   </p>

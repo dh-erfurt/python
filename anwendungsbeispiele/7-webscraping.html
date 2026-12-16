@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f9176c64" />
@@ -58,11 +58,13 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+    <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+    <script defer="defer" src="../_static/tippy/anwendungsbeispiele/7-webscraping.a58c0650-4c2b-4b82-a3ce-c0cec0fd82a1.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'anwendungsbeispiele/7-webscraping';</script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Zitierte Literatur" href="../weiterfuehrende_informationen/1-zitierte_literatur.html" />
+    <link rel="next" title="Webressourcen und Bücher" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html" />
     <link rel="prev" title="APIs" href="6-api_verwenden.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -171,7 +173,7 @@
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../home.html">
-                    Home: OER Python
+                    Einführung in die Programmierung mit Python
                 </a>
             </li>
         </ul>
@@ -187,9 +189,10 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Hintergründe</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/1-programmiersprache.html">Die Programmiersprache Python</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Entwicklung Programmiersprachen und Rechenmaschinen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Überblick zur Entwicklung von Rechenmaschinen und Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -232,8 +235,10 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Zitierte Literatur</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html">Webressourcen und Bücher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Bibliografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/3-abbildungsverzeichnis.html">Abbildungsverzeichnis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html">Abkürzungen</a></li>
 </ul>
 
     </div>
@@ -288,7 +293,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook" target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -305,7 +310,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook/issues/new?title=Issue%20on%20page%20%2Fanwendungsbeispiele/7-webscraping.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python/issues/new?title=Issue%20on%20page%20%2Fanwendungsbeispiele/7-webscraping.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -451,9 +456,9 @@ document.write(`
 <li><p><strong>Webscraping</strong>: Auslesen und Strukturieren der Inhalte</p></li>
 </ul>
 <p>Praktische Anwendung findet Webscraping u. a. in der Marktforschung (z. B. aktuelle Preisvergleiche), aber auch in wissenschaftlichen Analysen.</p>
-<p>Auf Urheberrechte, Nutzungsbedingungen und personenbezogene Daten ist dabei stets zu achten.</p>
-<p>Zentral für Webscraping ist ein Verständnis dafür, wie Webseiten aufgebaut sind und funktionieren – mithilfe von <a class="reference external" href="https://dh-erfurt.github.io/digital-history/theorie/webentwicklung.html">HTML, CSS und Javscript</a>.</p>
-<p>Darüber hinaus ist der Umgang mit der <a class="reference internal" href="6-api_verwenden.html"><span class="std std-doc">Python-Bibliothek <code class="docutils literal notranslate"><span class="pre">requests</span></code></span></a> wichtig. Um die HTML-Struktur parsen und gezielt nach den gewünschten Daten suchen zu können, ist die <a class="reference internal" href="../module_libraries/5-beautifulsoup.html"><span class="std std-doc">Python-Bibliothek <code class="docutils literal notranslate"><span class="pre">BeautifulSoup</span></code></span></a> hilfreich.</p>
+<p>Auf Urheberrechte, Nutzungsbedingungen und personenbezogene Daten ist dabei stets zu achten. Websites legen in der Datei <code class="docutils literal notranslate"><span class="pre">robots.txt</span></code> fest, welche Bereiche automatisiert abgerufen werden sollen und welche nicht. Mehr dazu im Kapitel <a class="reference external" href="https://dh-erfurt.github.io/digital-history/praxis/datenextraktion.html">Datenextraktion und Data Scraping</a> der <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-OER"><span class="xref std std-term">OER</span></a> Digital History.</p>
+<p>Zentral für Webscraping ist ein Verständnis dafür, wie Webseiten aufgebaut sind und funktionieren – mithilfe von <a class="reference external" href="https://dh-erfurt.github.io/digital-history/theorie/webentwicklung.html">HTML, CSS und JavaScript</a>.</p>
+<p>Darüber hinaus ist der Umgang mit der <a class="reference internal" href="6-api_verwenden.html"><span class="std std-doc">Python-Bibliothek <code class="docutils literal notranslate"><span class="pre">requests</span></code></span></a> wichtig. Um die <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-HTML"><span class="xref std std-term">HTML</span></a>-Struktur parsen und gezielt nach den gewünschten Daten suchen zu können, ist die <a class="reference internal" href="../module_libraries/5-beautifulsoup.html"><span class="std std-doc">Python-Bibliothek <code class="docutils literal notranslate"><span class="pre">BeautifulSoup</span></code></span></a> hilfreich.</p>
 <section id="beispiel">
 <h2>Beispiel<a class="headerlink" href="#beispiel" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
@@ -568,11 +573,11 @@ document.write(`
       </div>
     </a>
     <a class="right-next"
-       href="../weiterfuehrende_informationen/1-zitierte_literatur.html"
+       href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Zitierte Literatur</p>
+        <p class="prev-next-title">Webressourcen und Bücher</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -619,7 +624,7 @@ By <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a>
 
   <p class="copyright">
     
-      © Copyright 2025.
+      © Copyright 2025–2026.
       <br/>
     
   </p>

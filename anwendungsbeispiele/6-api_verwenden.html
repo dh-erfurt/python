@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f9176c64" />
@@ -58,8 +58,10 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+    <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+    <script defer="defer" src="../_static/tippy/anwendungsbeispiele/6-api_verwenden.03716f62-2c72-42a7-96d2-0fb62df8f64f.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'anwendungsbeispiele/6-api_verwenden';</script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Webscraping" href="7-webscraping.html" />
@@ -171,7 +173,7 @@
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../home.html">
-                    Home: OER Python
+                    Einführung in die Programmierung mit Python
                 </a>
             </li>
         </ul>
@@ -187,9 +189,10 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Hintergründe</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/1-programmiersprache.html">Die Programmiersprache Python</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Entwicklung Programmiersprachen und Rechenmaschinen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Überblick zur Entwicklung von Rechenmaschinen und Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -232,8 +235,10 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Zitierte Literatur</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html">Webressourcen und Bücher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Bibliografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/3-abbildungsverzeichnis.html">Abbildungsverzeichnis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html">Abkürzungen</a></li>
 </ul>
 
     </div>
@@ -288,7 +293,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook" target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -305,7 +310,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook/issues/new?title=Issue%20on%20page%20%2Fanwendungsbeispiele/6-api_verwenden.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python/issues/new?title=Issue%20on%20page%20%2Fanwendungsbeispiele/6-api_verwenden.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -451,10 +456,10 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="apis">
 <h1>APIs<a class="headerlink" href="#apis" title="Link to this heading">#</a></h1>
-<p><em>APIs (Application Programming Interfaces)</em> ermöglichen es, dass Programme miteinander kommunizieren. So kann Python-Code beispielsweise Daten von einem Webservice abrufen. APIs liefern Daten oft im <em>JSON</em>-Format, das leicht auslesbar ist (s. <a class="reference internal" href="../module_libraries/1-built-in_python_module.html"><span class="std std-doc">Built-in Python-Module</span></a>).</p>
+<p><em><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-API"><span class="xref std std-term">APIs</span></a> (Application Programming Interfaces)</em> ermöglichen es, dass Programme miteinander kommunizieren. So kann Python-Code beispielsweise Daten von einem Webservice abrufen. APIs liefern Daten oft im <em><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-JSON"><span class="xref std std-term">JSON</span></a></em>-Format, das leicht auslesbar ist (s. <a class="reference internal" href="../module_libraries/1-built-in_python_module.html"><span class="std std-doc">Built-in Python-Module</span></a>).</p>
 <section id="web-apis-und-das-http">
 <h2>Web-APIs und das HTTP<a class="headerlink" href="#web-apis-und-das-http" title="Link to this heading">#</a></h2>
-<p>Web-APIs werden oft über <em>HTTP (Hypertext Transfer Protocol)</em> angesprochen, das Standardprotokoll für Datenübertragung im Web. Es legt fest, wie <em>Client</em> (d. h., der Python-Code) und <em>Server</em> miteinander kommunizieren.</p>
+<p>Web-APIs werden oft über <em><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-HTTP"><span class="xref std std-term">HTTP</span></a> (Hypertext Transfer Protocol)</em> angesprochen, das Standardprotokoll für Datenübertragung im Web. Es legt fest, wie <em>Client</em> (d. h., der Python-Code) und <em>Server</em> miteinander kommunizieren.</p>
 <section id="http-methoden">
 <h3>HTTP-Methoden<a class="headerlink" href="#http-methoden" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -529,8 +534,8 @@ document.write(`
 
 <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://api.open-meteo.com/v1/forecast&quot;</span>
 <span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;latitude&quot;</span><span class="p">:</span> <span class="mf">52.31</span><span class="p">,</span>    <span class="c1"># Breitengrad Berlin</span>
-    <span class="s2">&quot;longitude&quot;</span><span class="p">:</span> <span class="mf">13.24</span><span class="p">,</span>  <span class="c1"># Längengrad Berlin</span>
+    <span class="s2">&quot;latitude&quot;</span><span class="p">:</span> <span class="mf">52.52</span><span class="p">,</span>   <span class="c1"># Breitengrad Berlin</span>
+    <span class="s2">&quot;longitude&quot;</span><span class="p">:</span> <span class="mf">13.41</span><span class="p">,</span>  <span class="c1"># Längengrad Berlin</span>
     <span class="s2">&quot;hourly&quot;</span><span class="p">:</span> <span class="s2">&quot;temperature_2m&quot;</span>
 <span class="p">}</span>
 
@@ -763,7 +768,7 @@ By <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a>
 
   <p class="copyright">
     
-      © Copyright 2025.
+      © Copyright 2025–2026.
       <br/>
     
   </p>

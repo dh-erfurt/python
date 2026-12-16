@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f9176c64" />
@@ -58,8 +58,10 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+    <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+    <script defer="defer" src="../_static/tippy/module_libraries/3-numpy.e1a59f67-999a-4525-9f1b-c97d9de22b3a.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'module_libraries/3-numpy';</script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="spaCy" href="4-spacy.html" />
@@ -171,7 +173,7 @@
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../home.html">
-                    Home: OER Python
+                    Einführung in die Programmierung mit Python
                 </a>
             </li>
         </ul>
@@ -187,9 +189,10 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Hintergründe</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/1-programmiersprache.html">Die Programmiersprache Python</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Entwicklung Programmiersprachen und Rechenmaschinen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Überblick zur Entwicklung von Rechenmaschinen und Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -232,8 +235,10 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Zitierte Literatur</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html">Webressourcen und Bücher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Bibliografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/3-abbildungsverzeichnis.html">Abbildungsverzeichnis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html">Abkürzungen</a></li>
 </ul>
 
     </div>
@@ -288,7 +293,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook" target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -305,7 +310,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook/issues/new?title=Issue%20on%20page%20%2Fmodule_libraries/3-numpy.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python/issues/new?title=Issue%20on%20page%20%2Fmodule_libraries/3-numpy.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -449,10 +454,10 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="numpy">
 <h1>NumPy<a class="headerlink" href="#numpy" title="Link to this heading">#</a></h1>
-<p><em>NumPy (Numerical Python)</em> ist eine Python-Library für effiziente Zahlenverarbeitung und mathematische Operationen und fungiert als “Eckpfeiler des wissenschaftlichen Programmierens” <span id="id1">[<a class="reference internal" href="#id3" title="Wes McKinney. Datenanalyse mit Python: Auswertung von Daten mit Pandas, NumPy und IPython. O'Reilly, Heidelberg, 2. auflage edition, 2019. ISBN 9783960090809 9783960102137 9783960102144 9783960102151.">McK19</a>]</span>. Sie bietet insbesondere:</p>
+<p><em>NumPy (Numerical Python)</em> ist eine Python-Library für effiziente Zahlenverarbeitung und mathematische Operationen <span id="id1">[<a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html#id4" title="Charles R. Harris, K. Jarrod Millman, Stéfan J. van der Walt, Ralf Gommers, Pauli Virtanen, David Cournapeau, Eric Wieser, Julian Taylor, Sebastian Berg, Nathaniel J. Smith, Robert Kern, Matti Picus, Stephan Hoyer, Marten H. van Kerkwijk, Matthew Brett, Allan Haldane, Jaime Fernández del Río, Mark Wiebe, Pearu Peterson, Pierre Gérard-Marchant, Kevin Sheppard, Tyler Reddy, Warren Weckesser, Hameer Abbasi, Christoph Gohlke, and Travis E. Oliphant. Array programming with NumPy. Nature, 585(7825):357–362, September 2020. doi:10.1038/s41586-020-2649-2.">HMvandWalt+20</a>]</span> und fungiert als “Eckpfeiler des wissenschaftlichen Programmierens” <span id="id2">[<a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html#id9" title="Wes McKinney. Datenanalyse mit Python: Auswertung von Daten mit Pandas, NumPy und IPython. O'Reilly, Heidelberg, 2. auflage edition, 2019. ISBN 978-3-96009-080-9 978-3-96010-213-7 978-3-96010-214-4 978-3-96010-215-1.">McK19</a>]</span>. Sie bietet insbesondere:</p>
 <ul class="simple">
 <li><p>Arrays (schnelle Alternative zu Python-Listen, für große Datenmengen)</p></li>
-<li><p>mathematische Funktionen (Summe, Mitelwerte, Standardabweichung etc.)</p></li>
+<li><p>mathematische Funktionen (Summe, Mittelwerte, Standardabweichung etc.)</p></li>
 <li><p>Statistik und Vektorrechnung</p></li>
 </ul>
 <p>Installieren lässt sich <code class="docutils literal notranslate"><span class="pre">numpy</span></code> mit</p>
@@ -528,7 +533,7 @@ document.write(`
 <span class="c1"># Durchschnittliches Jahr</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Durchschnittliches Veröffentlichungsjahr:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">jahre</span><span class="p">))</span>
 
-<span class="c1"># Jährliche Abweichung vom Mittelwert</span>
+<span class="c1"># Streuung der Jahre um den Mittelwert</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Standardabweichung:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">jahre</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -608,11 +613,15 @@ document.write(`
 </ul>
 <section id="zitierte-literatur">
 <h3>Zitierte Literatur<a class="headerlink" href="#zitierte-literatur" title="Link to this heading">#</a></h3>
-<div class="docutils container" id="id2">
+<div class="docutils container" id="id3">
 <div role="list" class="citation-list">
-<div class="citation" id="id3" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">McK19</a><span class="fn-bracket">]</span></span>
-<p>Wes McKinney. <em>Datenanalyse mit Python: Auswertung von Daten mit Pandas, NumPy und IPython</em>. O'Reilly, Heidelberg, 2. auflage edition, 2019. ISBN 9783960090809 9783960102137 9783960102144 9783960102151.</p>
+<div class="citation" id="id6" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">HMvandWalt+20</a><span class="fn-bracket">]</span></span>
+<p>Charles R. Harris, K. Jarrod Millman, Stéfan J. van der Walt, Ralf Gommers, Pauli Virtanen, David Cournapeau, Eric Wieser, Julian Taylor, Sebastian Berg, Nathaniel J. Smith, Robert Kern, Matti Picus, Stephan Hoyer, Marten H. van Kerkwijk, Matthew Brett, Allan Haldane, Jaime Fernández del Río, Mark Wiebe, Pearu Peterson, Pierre Gérard-Marchant, Kevin Sheppard, Tyler Reddy, Warren Weckesser, Hameer Abbasi, Christoph Gohlke, and Travis E. Oliphant. Array programming with NumPy. <em>Nature</em>, 585(7825):357–362, September 2020. <a class="reference external" href="https://doi.org/10.1038/s41586-020-2649-2">doi:10.1038/s41586-020-2649-2</a>.</p>
+</div>
+<div class="citation" id="id11" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">McK19</a><span class="fn-bracket">]</span></span>
+<p>Wes McKinney. <em>Datenanalyse mit Python: Auswertung von Daten mit Pandas, NumPy und IPython</em>. O'Reilly, Heidelberg, 2. auflage edition, 2019. ISBN 978-3-96009-080-9 978-3-96010-213-7 978-3-96010-214-4 978-3-96010-215-1.</p>
 </div>
 </div>
 </div>
@@ -715,7 +724,7 @@ By <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a>
 
   <p class="copyright">
     
-      © Copyright 2025.
+      © Copyright 2025–2026.
       <br/>
     
   </p>

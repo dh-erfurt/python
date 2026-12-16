@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f9176c64" />
@@ -58,8 +58,10 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+    <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+    <script defer="defer" src="../_static/tippy/module_libraries/4-spacy.f8976a97-0d1a-4089-b302-13e38107172c.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'module_libraries/4-spacy';</script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="BeautifulSoup" href="5-beautifulsoup.html" />
@@ -171,7 +173,7 @@
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../home.html">
-                    Home: OER Python
+                    Einführung in die Programmierung mit Python
                 </a>
             </li>
         </ul>
@@ -187,9 +189,10 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Hintergründe</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/1-programmiersprache.html">Die Programmiersprache Python</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Entwicklung Programmiersprachen und Rechenmaschinen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Überblick zur Entwicklung von Rechenmaschinen und Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -232,8 +235,10 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Zitierte Literatur</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html">Webressourcen und Bücher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Bibliografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/3-abbildungsverzeichnis.html">Abbildungsverzeichnis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html">Abkürzungen</a></li>
 </ul>
 
     </div>
@@ -288,7 +293,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook" target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -305,7 +310,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook/issues/new?title=Issue%20on%20page%20%2Fmodule_libraries/4-spacy.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python/issues/new?title=Issue%20on%20page%20%2Fmodule_libraries/4-spacy.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -434,6 +439,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel">Beispiel</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aufgabe">Aufgabe</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen-und-literatur">Weiterführende Informationen und Literatur</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zitierte-literatur">Zitierte Literatur</a></li>
 </ul>
             </nav>
         </div>
@@ -447,7 +453,7 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="spacy">
 <h1>spaCy<a class="headerlink" href="#spacy" title="Link to this heading">#</a></h1>
-<p>Die Open-Source-Bibliothek <em>spaCy</em> bietet <a class="reference external" href="https://dh-erfurt.github.io/digital-history/praxis/natural-language-processing.html">Natural Language Processing (NLP)</a>-Funktionalität. <em>spaCy</em> ist linguistisch motiviert und arbeitet mit Tokenisierung, Lemmatisierung, POS-Tagging etc., um z.B. Satzstrukturen zu erkennen, Wörter zu kategorisieren oder Named Entitities zu identifizieren.</p>
+<p>Die Open-Source-Bibliothek <em>spaCy</em> bietet <a class="reference external" href="https://dh-erfurt.github.io/digital-history/praxis/natural-language-processing.html">Natural Language Processing (NLP)</a>-Funktionalität <span id="id1">[<a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html#id5" title="Matthew Honnibal, Ines Montani, Sofie Van Landeghem, and Adriane Boyd. spaCy: Industrial-strength Natural Language Processing in Python. Zenodo, 2020. doi:10.5281/zenodo.1212303.">HMVLB20</a>]</span>. <em>spaCy</em> ist linguistisch motiviert und arbeitet mit Tokenisierung, Lemmatisierung, <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-POS"><span class="xref std std-term">POS</span></a>-Tagging etc., um z.B. Satzstrukturen zu erkennen, Wörter zu kategorisieren oder Named Entities zu identifizieren.</p>
 <p>Um <em>spaCy</em> zu verwenden, muss zunächst ein Sprachmodell geladen werden, das auf einer bestimmten Sprache trainiert wurde. Anschließend wird der Text durch eine Pipeline geschickt, in der er tokenisiert (in Wörter und Satzzeichen zerlegt), getaggt (Wortarten und grammatische Funktionen zugewiesen) und nach Named Entities (z. B. Personen- oder Ortsnamen) durchsucht wird. Die Ergebnisse werden in einem strukturierten Doc-Objekt gespeichert, das sich gezielt durchsuchen lässt.</p>
 <p>Installieren lässt sich <em>spaCy</em> mit:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>spacy
@@ -482,7 +488,7 @@ document.write(`
 </tr>
 <tr class="row-odd"><td><p><strong>Named Entity Recognition (NER)</strong></p></td>
 <td><p>Erkennt Eigennamen und klassifiziert sie</p></td>
-<td><p>„Goethe“ → PERSON</p></td>
+<td><p>„Goethe“ → PER (Person)</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Dependency Parsing</strong></p></td>
 <td><p>Analysiert die grammatischen Beziehungen im Satz</p></td>
@@ -635,6 +641,17 @@ document.write(`
 <li><p>Kurs “Advanced NLP with spaCy”: <a class="reference external" href="https://course.spacy.io/en/">https://course.spacy.io/en/</a></p></li>
 </ul>
 </section>
+<section id="zitierte-literatur">
+<h2>Zitierte Literatur<a class="headerlink" href="#zitierte-literatur" title="Link to this heading">#</a></h2>
+<div class="docutils container" id="id2">
+<div role="list" class="citation-list">
+<div class="citation" id="id6" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">HMVLB20</a><span class="fn-bracket">]</span></span>
+<p>Matthew Honnibal, Ines Montani, Sofie Van Landeghem, and Adriane Boyd. spaCy: Industrial-strength Natural Language Processing in Python. Zenodo, 2020. <a class="reference external" href="https://doi.org/10.5281/zenodo.1212303">doi:10.5281/zenodo.1212303</a>.</p>
+</div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -706,6 +723,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel">Beispiel</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aufgabe">Aufgabe</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen-und-literatur">Weiterführende Informationen und Literatur</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zitierte-literatur">Zitierte Literatur</a></li>
 </ul>
   </nav></div>
 
@@ -730,7 +748,7 @@ By <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a>
 
   <p class="copyright">
     
-      © Copyright 2025.
+      © Copyright 2025–2026.
       <br/>
     
   </p>

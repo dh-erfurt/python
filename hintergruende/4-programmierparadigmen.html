@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f9176c64" />
@@ -58,8 +58,10 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+    <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+    <script defer="defer" src="../_static/tippy/hintergruende/4-programmierparadigmen.03b3c764-ab74-49db-af3d-fcd8ad70fd1b.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'hintergruende/4-programmierparadigmen';</script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Boolesche Logik &amp; Boolesche Algebra" href="5-Boolesche-Logik.html" />
@@ -233,8 +235,10 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Zitierte Literatur</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html">Webressourcen und Bücher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Bibliografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/3-abbildungsverzeichnis.html">Abbildungsverzeichnis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html">Abkürzungen</a></li>
 </ul>
 
     </div>
@@ -289,7 +293,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook" target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -306,7 +310,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook/issues/new?title=Issue%20on%20page%20%2Fhintergruende/4-programmierparadigmen.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python/issues/new?title=Issue%20on%20page%20%2Fhintergruende/4-programmierparadigmen.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -467,12 +471,12 @@ document.write(`
 <li><p><strong>Logisch</strong>: Programme bestehen aus Regeln und Fakten, die verarbeitet werden.</p></li>
 <li><p><strong>Objektorientiert (OOP)</strong>: Alle Programmteile werden als Objekte betrachtet, die Daten und Funktionen zusammenfassen.</p></li>
 </ul>
-<p>Eine Programmiersprache kann mehrere Paradigmen unterstützen (z. B. Python: Imperativ, Prozedural, OOP, Funktional).</p>
-<p><code class="xref std std-numref docutils literal notranslate"><span class="pre">paradigmen</span></code> zeigt eine Übersicht über verschiedene Programmierparadigmen.</p>
-<figure class="align-left" id="interpretiert">
+<p>Eine Programmiersprache kann mehrere Paradigmen unterstützen (z. B. Python: Imperativ, Prozedural, <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-OOP"><span class="xref std std-term">OOP</span></a>, Funktional).</p>
+<p><a class="reference internal" href="#paradigmen"><span class="std std-numref">Fig. 8</span></a> zeigt eine Übersicht über verschiedene Programmierparadigmen.</p>
+<figure class="align-left" id="paradigmen">
 <img alt="Übersicht der verschiedenen Programmierparadigmen" src="https://www.mirko-hans.de/info/gk_11/dateien/oop/programmierparadigmen.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 8 </span><span class="caption-text">Übersicht der verschiedenen Programmierparadigmen, Quelle: Mirko Hans, <a class="reference external" href="https://www.mirko-hans.de/info/gk_11/oop.htm">https://www.mirko-hans.de/info/gk_11/oop.htm</a></span><a class="headerlink" href="#interpretiert" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 8 </span><span class="caption-text">Übersicht der verschiedenen Programmierparadigmen, Quelle: Mirko Hans, <a class="reference external" href="https://www.mirko-hans.de/info/gk_11/oop.htm">https://www.mirko-hans.de/info/gk_11/oop.htm</a></span><a class="headerlink" href="#paradigmen" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <br/>
@@ -484,8 +488,8 @@ document.write(`
 <section id="grundkonzepte-der-objektorientierten-programmierung">
 <h3>Grundkonzepte der objektorientierten Programmierung<a class="headerlink" href="#grundkonzepte-der-objektorientierten-programmierung" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>Klasse</strong>: Bauplan eines Objekts,definiert Eigenschaften und Fähigkeiten (z. B. alle Kontos haben eine IBAN)</p></li>
-<li><p><strong>Objekt</strong>: konkrete Instanz einer Klasse, repräsentierten Dinge aus der realen Welt (z. B. Konto einer konkreten Person)</p></li>
+<li><p><strong>Klasse</strong>: Bauplan eines Objekts, definiert Eigenschaften und Fähigkeiten (z. B. alle Konten haben eine IBAN)</p></li>
+<li><p><strong>Objekt</strong>: konkrete Instanz einer Klasse, repräsentiert Dinge aus der realen Welt (z. B. Konto einer konkreten Person)</p></li>
 <li><p><strong>Attribut</strong>: Eigenschaft eines Objekts</p></li>
 <li><p><strong>Funktion</strong>: Block von Code, der unabhängig aufgerufen werden kann</p></li>
 <li><p><strong>Methode</strong>: Funktion, die zu einem Objekt gehört</p></li>
@@ -603,7 +607,7 @@ By <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a>
 
   <p class="copyright">
     
-      © Copyright 2025.
+      © Copyright 2025–2026.
       <br/>
     
   </p>

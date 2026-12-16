@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f9176c64" />
@@ -58,10 +58,12 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+    <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+    <script defer="defer" src="../_static/tippy/module_libraries/1-built-in_python_module.48b93902-1e8d-4250-aab6-370192184a40.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'module_libraries/1-built-in_python_module';</script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Libraries" href="2-libraries.html" />
@@ -173,7 +175,7 @@
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../home.html">
-                    Home: OER Python
+                    Einführung in die Programmierung mit Python
                 </a>
             </li>
         </ul>
@@ -189,9 +191,10 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Hintergründe</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/1-programmiersprache.html">Die Programmiersprache Python</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Entwicklung Programmiersprachen und Rechenmaschinen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Überblick zur Entwicklung von Rechenmaschinen und Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -234,8 +237,10 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Zitierte Literatur</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html">Webressourcen und Bücher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Bibliografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/3-abbildungsverzeichnis.html">Abbildungsverzeichnis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html">Abkürzungen</a></li>
 </ul>
 
     </div>
@@ -290,7 +295,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook" target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -307,7 +312,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook/issues/new?title=Issue%20on%20page%20%2Fmodule_libraries/1-built-in_python_module.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python/issues/new?title=Issue%20on%20page%20%2Fmodule_libraries/1-built-in_python_module.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -463,6 +468,7 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen-und-literatur">Weiterführende Informationen und Literatur</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zitierte-literatur">Zitierte Literatur</a></li>
 </ul>
             </nav>
         </div>
@@ -541,7 +547,7 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Heute ausgewählter Brief: Brief_von_Schiller.txt
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Heute ausgewählter Brief: Brief_von_Goethe.txt
 </pre></div>
 </div>
 </div>
@@ -655,7 +661,7 @@ Der Durchmesser der Mauer beträgt 120 m.</p>
 </section>
 <section id="os">
 <h2><code class="docutils literal notranslate"><span class="pre">os</span></code><a class="headerlink" href="#os" title="Link to this heading">#</a></h2>
-<p>Das <code class="docutils literal notranslate"><span class="pre">os</span></code>-Modul bietet Funktionen, um mit den Betriebssystem zu interagieren. Es ist beispielsweise bei der automatisierten Verarbeitung von Dateien sehr hilfreich.</p>
+<p>Das <code class="docutils literal notranslate"><span class="pre">os</span></code>-Modul bietet Funktionen, um mit dem Betriebssystem zu interagieren. Es ist beispielsweise bei der automatisierten Verarbeitung von Dateien sehr hilfreich.</p>
 <section id="id4">
 <h3>Wichtige Funktionen<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -848,7 +854,7 @@ Im Ordner <code class="docutils literal notranslate"><span class="pre">data/doku
 <ol class="arabic simple">
 <li><p>Wandeln Sie die Strings in datetime-Objekte um.</p></li>
 <li><p>Ermitteln Sie den Wochentag für jeden Brief.</p></li>
-<li><p>Erstellen Sie eine neue Liste von Strings, die Datum und Wochentag zusammen enthält, z. B.: “1900-01-15 (Monday)”.</p></li>
+<li><p>Erstellen Sie eine neue Liste von Strings, die Datum und Wochentag zusammen enthält, z. B.: “1900-01-15 (Monday)”. Die Wochentage erscheinen dabei auf Englisch, weil <code class="docutils literal notranslate"><span class="pre">strftime()</span></code> die Spracheinstellung des Systems verwendet.</p></li>
 </ol>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
@@ -880,7 +886,7 @@ Im Ordner <code class="docutils literal notranslate"><span class="pre">data/doku
 </section>
 <section id="json">
 <h2><code class="docutils literal notranslate"><span class="pre">json</span></code><a class="headerlink" href="#json" title="Link to this heading">#</a></h2>
-<p><em>JSON (JavaScript Object Notation)</em> ist ein Standardformat, das zur Speicherung strukturierter Daten wie Metadaten von Dokumenten verwendet wird (z.B. von Archiven, Datensätzen oder <a class="reference internal" href="../anwendungsbeispiele/6-api_verwenden.html"><span class="std std-doc">APIs</span></a>). Mithilfe des Moduls <code class="docutils literal notranslate"><span class="pre">json</span></code> kann man auch in Python mit dem Format arbeiten.</p>
+<p><em><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-JSON"><span class="xref std std-term">JSON</span></a> (JavaScript Object Notation)</em> ist ein Standardformat, das zur Speicherung strukturierter Daten wie Metadaten von Dokumenten verwendet wird (z.B. von Archiven, Datensätzen oder <a class="reference internal" href="../anwendungsbeispiele/6-api_verwenden.html"><span class="std std-doc">APIs</span></a>). Mithilfe des Moduls <code class="docutils literal notranslate"><span class="pre">json</span></code> kann man auch in Python mit dem Format arbeiten.</p>
 <section id="id10">
 <h3>Wichtige Funktionen<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -979,7 +985,7 @@ Effi Briest von Theodor Fontane (1895)
 <span class="c1"># 3. Titel alphabetisch sortieren</span>
 <span class="n">titel_sortiert</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">([</span><span class="n">buch</span><span class="p">[</span><span class="s2">&quot;titel&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">buch</span> <span class="ow">in</span> <span class="n">buecher</span><span class="p">])</span>
 
-<span class="c1"># 4. Nur Bücher in englischer Sprache filtern</span>
+<span class="c1"># 4. Nur Bücher in deutscher Sprache filtern</span>
 <span class="n">deutsche_buecher</span> <span class="o">=</span> <span class="p">[</span><span class="n">buch</span> <span class="k">for</span> <span class="n">buch</span> <span class="ow">in</span> <span class="n">buecher</span> <span class="k">if</span> <span class="n">buch</span><span class="p">[</span><span class="s2">&quot;sprache&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Deutsch&quot;</span><span class="p">]</span>
 
 <span class="c1"># Ausgabe</span>
@@ -996,8 +1002,19 @@ Effi Briest von Theodor Fontane (1895)
 <ul class="simple">
 <li><p>Python Standard Library: <a class="reference external" href="https://docs.python.org/3/library/index.html">https://docs.python.org/3/library/index.html</a></p></li>
 <li><p>Python Module of the Week: <a class="reference external" href="https://pymotw.com/3/index.html">https://pymotw.com/3/index.html</a></p></li>
-<li><p>Michael Kofler. Python. Der Grundkurs. Rheinwerk Computing 2019.</p></li>
+<li><p><span id="id13">Kofler [<a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html#id7" title="Michael Kofler. Python. Der Grundkurs. Rheinwerk, Bonn, 3 edition, 2024.">Kof24</a>]</span></p></li>
 </ul>
+</section>
+<section id="zitierte-literatur">
+<h2>Zitierte Literatur<a class="headerlink" href="#zitierte-literatur" title="Link to this heading">#</a></h2>
+<div class="docutils container" id="id14">
+<div role="list" class="citation-list">
+<div class="citation" id="id20" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id13">Kof24</a><span class="fn-bracket">]</span></span>
+<p>Michael Kofler. <em>Python. Der Grundkurs</em>. Rheinwerk, Bonn, 3 edition, 2024.</p>
+</div>
+</div>
+</div>
 </section>
 </section>
 
@@ -1097,6 +1114,7 @@ Effi Briest von Theodor Fontane (1895)
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen-und-literatur">Weiterführende Informationen und Literatur</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zitierte-literatur">Zitierte Literatur</a></li>
 </ul>
   </nav></div>
 
@@ -1121,7 +1139,7 @@ By <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a>
 
   <p class="copyright">
     
-      © Copyright 2025.
+      © Copyright 2025–2026.
       <br/>
     
   </p>

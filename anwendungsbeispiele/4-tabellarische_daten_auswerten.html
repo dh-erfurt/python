@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f9176c64" />
@@ -58,8 +58,10 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+    <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+    <script defer="defer" src="../_static/tippy/anwendungsbeispiele/4-tabellarische_daten_auswerten.87808f39-ac95-42cc-aa4d-79f1728c95ea.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'anwendungsbeispiele/4-tabellarische_daten_auswerten';</script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Visualisierung tabellarischer Daten mit matplotlib" href="5-tabellarische_daten_visualisieren.html" />
@@ -171,7 +173,7 @@
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
                 <a class="reference internal" href="../home.html">
-                    Home: OER Python
+                    Einführung in die Programmierung mit Python
                 </a>
             </li>
         </ul>
@@ -187,9 +189,10 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Hintergründe</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/1-programmiersprache.html">Die Programmiersprache Python</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Entwicklung Programmiersprachen und Rechenmaschinen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Überblick zur Entwicklung von Rechenmaschinen und Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -232,8 +235,10 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Zitierte Literatur</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html">Webressourcen und Bücher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Bibliografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/3-abbildungsverzeichnis.html">Abbildungsverzeichnis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html">Abkürzungen</a></li>
 </ul>
 
     </div>
@@ -288,7 +293,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook" target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -305,7 +310,7 @@
       
       
       
-      <li><a href="https://github.com/dh-erfurt/default-jupyterbook/issues/new?title=Issue%20on%20page%20%2Fanwendungsbeispiele/4-tabellarische_daten_auswerten.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/dh-erfurt/python/issues/new?title=Issue%20on%20page%20%2Fanwendungsbeispiele/4-tabellarische_daten_auswerten.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -438,6 +443,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datenbereinigung">Datenbereinigung</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aufgaben">Aufgaben</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen-und-literatur">Weiterführende Informationen und Literatur</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zitierte-literatur">Zitierte Literatur</a></li>
 </ul>
             </nav>
         </div>
@@ -453,13 +459,13 @@ document.write(`
 <h1>Auswertung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">pandas</span></code><a class="headerlink" href="#auswertung-tabellarischer-daten-mit-pandas" title="Link to this heading">#</a></h1>
 <section id="einfuhrung">
 <h2>Einführung<a class="headerlink" href="#einfuhrung" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pandas</span></code> ist eine Bibliothek zur Verarbeitung, Analyse und Darstellung von tabellarischen und Zeitreihen-Daten. Wes McKinney entwickelte sie ursprünglich für die quantitative Analyse von Finanzdaten, mitterlweile findet sie in vielen Bereichen Verwendung, in denen Datenanalyse wichtig ist.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pandas</span></code> ist eine Bibliothek zur Verarbeitung, Analyse und Darstellung von tabellarischen und Zeitreihen-Daten. Wes McKinney entwickelte sie ursprünglich für die quantitative Analyse von Finanzdaten <span id="id1">[<a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html#id8" title="Wes McKinney. Data Structures for Statistical Computing in Python. In Proceedings of the 9th Python in Science Conference, 56–61. Austin, 2010. doi:10.25080/Majora-92bf1922-00a.">McK10</a>]</span>, mittlerweile findet sie in vielen Bereichen Verwendung, in denen Datenanalyse wichtig ist.</p>
 <p>Installiert werden kann <code class="docutils literal notranslate"><span class="pre">pandas</span></code> mit:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>pandas
 </pre></div>
 </div>
 <p>Der Konvention entsprechend wird <code class="docutils literal notranslate"><span class="pre">pandas</span></code> wie folgt importiert:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>import<span class="w"> </span>pandas<span class="w"> </span>as<span class="w"> </span>pd
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 </pre></div>
 </div>
 </section>
@@ -515,7 +521,7 @@ document.write(`
 </section>
 <section id="datenzugriff-und-auswahl-filtern">
 <h2>Datenzugriff und -auswahl, Filtern<a class="headerlink" href="#datenzugriff-und-auswahl-filtern" title="Link to this heading">#</a></h2>
-<p>Bestimmte Spalten können über ihren Namen ausgewählt werden. Ergebnis ist ein DataFrame, der nur aus den angegeben Spalten besteht.</p>
+<p>Bestimmte Spalten können über ihren Namen ausgewählt werden. Bei einer einzelnen Spalte erhält man eine Series, bei mehreren Spalten einen DataFrame, der nur aus den angegebenen Spalten besteht.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;Name&#39;</span><span class="p">]</span>
 <span class="n">df</span><span class="p">[[</span><span class="s1">&#39;Name&#39;</span><span class="p">,</span> <span class="s1">&#39;Alter&#39;</span><span class="p">]]</span>
 </pre></div>
@@ -684,11 +690,11 @@ document.write(`
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Lösung</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">([</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;AG&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;Fußball&#39;</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;AG&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;Fußball&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
-</details><p>Erstellen Sie einen neuen DataFrame mit allen Fußballer`innen.</p>
+</details><p>Erstellen Sie einen neuen DataFrame mit allen Fußballer*innen.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Lösung</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
@@ -757,13 +763,28 @@ document.write(`
 <h2>Weiterführende Informationen und Literatur<a class="headerlink" href="#weiterfuhrende-informationen-und-literatur" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Dokumentation: <a class="reference external" href="https://pandas.pydata.org/docs">https://pandas.pydata.org/docs</a></p></li>
-<li><p>Wes McKinney. Datenanalyse mit Python. Auswertung von Daten mit <code class="docutils literal notranslate"><span class="pre">pandas</span></code>, <code class="docutils literal notranslate"><span class="pre">numpy</span></code> und <code class="docutils literal notranslate"><span class="pre">ipython</span></code>. O’Reilly 2019.</p></li>
+<li><p><span id="id2">McKinney [<a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html#id9" title="Wes McKinney. Datenanalyse mit Python: Auswertung von Daten mit Pandas, NumPy und IPython. O'Reilly, Heidelberg, 2. auflage edition, 2019. ISBN 978-3-96009-080-9 978-3-96010-213-7 978-3-96010-214-4 978-3-96010-215-1.">McK19</a>]</span></p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">pandas</span></code>-Tutorials:</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://python-textbook.pythonhumanities.com/02_pandas/02_01_01_intro.html">https://python-textbook.pythonhumanities.com/02_pandas/02_01_01_intro.html</a></p></li>
 <li><p><a class="reference external" href="https://www.w3schools.com/python/pandas/default.asp">https://www.w3schools.com/python/pandas/default.asp</a></p></li>
 </ul>
+</section>
+<section id="zitierte-literatur">
+<h2>Zitierte Literatur<a class="headerlink" href="#zitierte-literatur" title="Link to this heading">#</a></h2>
+<div class="docutils container" id="id3">
+<div role="list" class="citation-list">
+<div class="citation" id="id10" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">McK10</a><span class="fn-bracket">]</span></span>
+<p>Wes McKinney. Data Structures for Statistical Computing in Python. In <em>Proceedings of the 9th Python in Science Conference</em>, 56–61. Austin, 2010. <a class="reference external" href="https://doi.org/10.25080/Majora-92bf1922-00a">doi:10.25080/Majora-92bf1922-00a</a>.</p>
+</div>
+<div class="citation" id="id11" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">McK19</a><span class="fn-bracket">]</span></span>
+<p>Wes McKinney. <em>Datenanalyse mit Python: Auswertung von Daten mit Pandas, NumPy und IPython</em>. O'Reilly, Heidelberg, 2. auflage edition, 2019. ISBN 978-3-96009-080-9 978-3-96010-213-7 978-3-96010-214-4 978-3-96010-215-1.</p>
+</div>
+</div>
+</div>
 </section>
 </section>
 
@@ -840,6 +861,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datenbereinigung">Datenbereinigung</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aufgaben">Aufgaben</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen-und-literatur">Weiterführende Informationen und Literatur</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zitierte-literatur">Zitierte Literatur</a></li>
 </ul>
   </nav></div>
 
@@ -864,7 +886,7 @@ By <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a>
 
   <p class="copyright">
     
-      © Copyright 2025.
+      © Copyright 2025–2026.
       <br/>
     
   </p>
