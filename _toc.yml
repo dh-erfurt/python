@@ -54,6 +54,7 @@ parts:
   - file: anwendungsbeispiele/5-tabellarische_daten_visualisieren.ipynb
   - file: anwendungsbeispiele/6-api_verwenden.ipynb
   - file: anwendungsbeispiele/7-webscraping.ipynb
+  - file: anwendungsbeispiele/8-praxisprojekt_buecherregal.ipynb
 - caption: Weiterführende Informationen
   chapters:
   - file: weiterfuehrende_informationen/2-webressourcen_und_buecher.md
