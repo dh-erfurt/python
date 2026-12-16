@@ -60,12 +60,12 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/anwendungsbeispiele/3-regex.b0fc65e9-6cbd-4664-b9d2-bb07db25f670.js"></script>
+    <script defer="defer" src="../_static/tippy/anwendungsbeispiele/3-regex.4e8afb22-8564-48a2-824d-e18b5f98d740.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'anwendungsbeispiele/3-regex';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Auswertung tabellarischer Daten mit pandas" href="4-tabellarische_daten_auswerten.html" />
-    <link rel="prev" title="Dateiverarbeitung: Dateien lesen/schreiben" href="2-dateiverarbeitung.html" />
+    <link rel="prev" title="Arbeit mit Strings" href="2-1-arbeit_mit_strings.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -182,7 +182,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/1-hallo_welt.html">Hallo Welt!</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/2-erster_ueberblick_und_orientierung.html">Erster Überblick und Orientierung</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/3-python_installieren.html">Python installieren</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten (VS Code)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/5-umgang_mit_fehlern.html">Umgang mit Fehlern</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/6-programmierung_und_ki.html">KI als Hilfe beim Programmieren</a></li>
 </ul>
@@ -193,6 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/6-zeichenkodierung.html">Zeichenkodierung</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -227,6 +228,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1-eingabe_und_ausgabe.html">Eingabe und Ausgabe</a></li>
 <li class="toctree-l1"><a class="reference internal" href="2-dateiverarbeitung.html">Dateiverarbeitung: Dateien lesen/schreiben</a></li>
+<li class="toctree-l1"><a class="reference internal" href="2-1-arbeit_mit_strings.html">Arbeit mit Strings</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Reguläre Ausdrücke</a></li>
 <li class="toctree-l1"><a class="reference internal" href="4-tabellarische_daten_auswerten.html">Auswertung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="5-tabellarische_daten_visualisieren.html">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
@@ -411,7 +413,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -427,6 +431,21 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#muster-schreiben">Muster schreiben</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#das-modul-re">Das Modul <code class="docutils literal notranslate"><span class="pre">re</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-datumsangaben-in-briefen">Beispiel: Datumsangaben in Briefen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suchen-und-ersetzen">Suchen und Ersetzen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grenzen">Grenzen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ubungen">Übungen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen-und-literatur">Weiterführende Informationen und Literatur</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zitierte-literatur">Zitierte Literatur</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -438,6 +457,273 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="regulare-ausdrucke">
 <h1>Reguläre Ausdrücke<a class="headerlink" href="#regulare-ausdrucke" title="Link to this heading">#</a></h1>
+<p>Reguläre Ausdrücke (englisch <em>regular expressions</em>, kurz <em>Regex</em>) beschreiben Muster in Texten. Mit ihnen lässt sich regelbasiert nach Zeichenfolgen suchen, die einem bestimmten Aufbau folgen, etwa Datumsangaben, Jahreszahlen, E-Mail-Adressen oder Schreibvarianten eines Namens. Anders als bei einer einfachen Textsuche muss man dabei nicht die genaue Zeichenfolge kennen, sondern nur ihre Struktur <span id="id1">[<a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html#id4" title="Jeffrey E. F. Friedl. Mastering Regular Expressions. O'Reilly, Sebastopol, 3 edition, 2006.">Fri06</a>]</span>.</p>
+<p>In der Arbeit mit historischen Quellen sind reguläre Ausdrücke vor allem dann hilfreich, wenn größere Textmengen vorliegen, etwa die Ergebnisse einer Texterkennung. Sie helfen dabei, Angaben wie Datumsangaben herauszufiltern oder unterschiedliche Schreibweisen zu vereinheitlichen.</p>
+<section id="muster-schreiben">
+<h2>Muster schreiben<a class="headerlink" href="#muster-schreiben" title="Link to this heading">#</a></h2>
+<p>Ein regulärer Ausdruck besteht aus gewöhnlichen Zeichen, die für sich selbst stehen, und aus Sonderzeichen mit einer besonderen Bedeutung. Die wichtigsten sind:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Muster</p></th>
+<th class="head"><p>Bedeutung</p></th>
+<th class="head"><p>Beispiel für einen Treffer</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\d</span></code></p></td>
+<td><p>eine Ziffer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">\w</span></code></p></td>
+<td><p>ein Wortzeichen (Buchstabe, Ziffer oder Unterstrich)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">ä</span></code>, <code class="docutils literal notranslate"><span class="pre">7</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\s</span></code></p></td>
+<td><p>ein Leerraum (Leerzeichen, Tabulator, Zeilenumbruch)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;</span> <span class="pre">&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.</span></code></p></td>
+<td><p>ein beliebiges Zeichen außer dem Zeilenumbruch</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">3</span></code>, <code class="docutils literal notranslate"><span class="pre">_</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[abc]</span></code></p></td>
+<td><p>eines der Zeichen in der Klammer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">a</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">[0-9]</span></code></p></td>
+<td><p>ein Zeichen aus dem Bereich</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[^0-9]</span></code></p></td>
+<td><p>ein Zeichen, das nicht im Bereich liegt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">^</span></code> / <code class="docutils literal notranslate"><span class="pre">$</span></code></p></td>
+<td><p>Anfang / Ende des Textes</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\b</span></code></p></td>
+<td><p>Wortgrenze</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">a|b</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">a</span></code> oder <code class="docutils literal notranslate"><span class="pre">b</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(</span> <span class="pre">)</span></code></p></td>
+<td><p>Gruppe</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Wie oft ein Zeichen oder eine Gruppe vorkommen soll, legen Quantoren fest, die direkt dahinter stehen:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantor</p></th>
+<th class="head"><p>Bedeutung</p></th>
+<th class="head"><p>Beispiel</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">+</span></code></p></td>
+<td><p>einmal oder öfter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\d+</span></code> findet <code class="docutils literal notranslate"><span class="pre">1849</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">*</span></code></p></td>
+<td><p>keinmal oder öfter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Erf+urt</span></code> und <code class="docutils literal notranslate"><span class="pre">Erf*urt</span></code> unterscheiden sich darin, ob das <code class="docutils literal notranslate"><span class="pre">f</span></code> vorkommen muss</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">?</span></code></p></td>
+<td><p>keinmal oder einmal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Erff?urt</span></code> findet <code class="docutils literal notranslate"><span class="pre">Erfurt</span></code> und <code class="docutils literal notranslate"><span class="pre">Erffurt</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">{n}</span></code></p></td>
+<td><p>genau n-mal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\d{4}</span></code> findet vierstellige Zahlen</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{n,m}</span></code></p></td>
+<td><p>n- bis m-mal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\d{1,2}</span></code> findet ein- und zweistellige Zahlen</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Soll ein Sonderzeichen wie der Punkt als gewöhnliches Zeichen gesucht werden, muss es mit einem Backslash versehen (<em>escaped</em>) werden: <code class="docutils literal notranslate"><span class="pre">\.</span></code> findet nur einen Punkt.</p>
+<p>Muster lassen sich im Browser mit <a class="reference external" href="https://regex101.com">regex101</a> ausprobieren. Dort wird auch erklärt, wie ein Muster gelesen wird.</p>
+</section>
+<section id="das-modul-re">
+<h2>Das Modul <code class="docutils literal notranslate"><span class="pre">re</span></code><a class="headerlink" href="#das-modul-re" title="Link to this heading">#</a></h2>
+<p>In Python stellt das Modul <code class="docutils literal notranslate"><span class="pre">re</span></code> aus der Standardbibliothek die Funktionen für reguläre Ausdrücke bereit (vgl. <a class="reference internal" href="../module_libraries/1-built-in_python_module.html"><span class="std std-doc">Built-in Python-Module</span></a>).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Funktion</p></th>
+<th class="head"><p>Beschreibung</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">re.findall(muster,</span> <span class="pre">text)</span></code></p></td>
+<td><p>gibt alle Treffer als Liste zurück</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">re.search(muster,</span> <span class="pre">text)</span></code></p></td>
+<td><p>gibt den ersten Treffer als Objekt zurück oder <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">re.finditer(muster,</span> <span class="pre">text)</span></code></p></td>
+<td><p>durchläuft alle Treffer als Objekte, etwa in einer Schleife</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">re.sub(muster,</span> <span class="pre">ersatz,</span> <span class="pre">text)</span></code></p></td>
+<td><p>ersetzt alle Treffer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">re.split(muster,</span> <span class="pre">text)</span></code></p></td>
+<td><p>trennt einen Text an allen Treffern</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Muster werden in Python meist als <em>Raw-String</em> angegeben, erkennbar am vorangestellten <code class="docutils literal notranslate"><span class="pre">r</span></code>. In einem Raw-String werden Backslashes nicht als Steuerzeichen gelesen. Man kann deshalb <code class="docutils literal notranslate"><span class="pre">r&quot;\d+&quot;</span></code> schreiben statt <code class="docutils literal notranslate"><span class="pre">&quot;\\d+&quot;</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;Die Temperatur heute beträgt 10 Grad. Morgen sollen es 3 Grad werden.&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Alle Zahlen:&quot;</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\d+&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Alle Ziffern:&quot;</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\d&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Alle Wörter:&quot;</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\w+&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Alle Zahlen: [&#39;10&#39;, &#39;3&#39;]
+Alle Ziffern: [&#39;1&#39;, &#39;0&#39;, &#39;3&#39;]
+Alle Wörter: [&#39;Die&#39;, &#39;Temperatur&#39;, &#39;heute&#39;, &#39;beträgt&#39;, &#39;10&#39;, &#39;Grad&#39;, &#39;Morgen&#39;, &#39;sollen&#39;, &#39;es&#39;, &#39;3&#39;, &#39;Grad&#39;, &#39;werden&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">re.search()</span></code> liefert nicht nur den Treffer, sondern auch seine Position im Text:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">treffer</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\d</span><span class="si">{4}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;Die Universität Erfurt wurde 1379 gegründet.&quot;</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">treffer</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Gefunden:&quot;</span><span class="p">,</span> <span class="n">treffer</span><span class="o">.</span><span class="n">group</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Position:&quot;</span><span class="p">,</span> <span class="n">treffer</span><span class="o">.</span><span class="n">start</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Gefunden: 1379
+Position: 29
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="beispiel-datumsangaben-in-briefen">
+<h2>Beispiel: Datumsangaben in Briefen<a class="headerlink" href="#beispiel-datumsangaben-in-briefen" title="Link to this heading">#</a></h2>
+<p>Datumsangaben folgen in vielen Quellen einem festen Aufbau aus Tag, Monat und Jahr. Das folgende Muster findet Angaben wie <code class="docutils literal notranslate"><span class="pre">2.3.1849</span></code> oder <code class="docutils literal notranslate"><span class="pre">12.03.1849</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">brief</span> <span class="o">=</span> <span class="s2">&quot;Der Rat bestätigt am 12.03.1849 den Empfang des Schreibens vom 2.3.1849 und bittet bis zum 1.4.1849 um Antwort.&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\d{1,2}\.\d{1,2}\.\d</span><span class="si">{4}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">brief</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;12.03.1849&#39;, &#39;2.3.1849&#39;, &#39;1.4.1849&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Mit runden Klammern lassen sich Teile eines Treffers als Gruppen erfassen. <code class="docutils literal notranslate"><span class="pre">re.findall()</span></code> gibt dann für jeden Treffer ein Tupel mit den Gruppen zurück:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">monat</span><span class="p">,</span> <span class="n">jahr</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;(\d{1,2})\.(\d{1,2})\.(\d</span><span class="si">{4}</span><span class="s2">)&quot;</span><span class="p">,</span> <span class="n">brief</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tag: </span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">, Monat: </span><span class="si">{</span><span class="n">monat</span><span class="si">}</span><span class="s2">, Jahr: </span><span class="si">{</span><span class="n">jahr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tag: 12, Monat: 03, Jahr: 1849
+Tag: 2, Monat: 3, Jahr: 1849
+Tag: 1, Monat: 4, Jahr: 1849
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="suchen-und-ersetzen">
+<h2>Suchen und Ersetzen<a class="headerlink" href="#suchen-und-ersetzen" title="Link to this heading">#</a></h2>
+<p>Mit <code class="docutils literal notranslate"><span class="pre">re.sub()</span></code> lassen sich alle Treffer eines Musters ersetzen. So können etwa Schreibvarianten eines Ortsnamens vereinheitlicht werden, wie sie in historischen Texten häufig vorkommen:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;Ein Bote aus Erffurt brachte Briefe nach Erfurdt und zurück nach Erfurt.&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Erff?urd?t&quot;</span><span class="p">,</span> <span class="s2">&quot;Erfurt&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ein Bote aus Erfurt brachte Briefe nach Erfurt und zurück nach Erfurt.
+</pre></div>
+</div>
+</div>
+</div>
+<p>Solche Vereinheitlichungen sollten dokumentiert werden, damit nachvollziehbar bleibt, welche Schreibweisen die Quelle ursprünglich enthält.</p>
+</section>
+<section id="grenzen">
+<h2>Grenzen<a class="headerlink" href="#grenzen" title="Link to this heading">#</a></h2>
+<p>Reguläre Ausdrücke eignen sich für Muster, die sich klar beschreiben lassen. Je komplexer ein Muster wird, desto schwerer ist es zu lesen und desto leichter findet es zu viel oder zu wenig. Ein Muster sollte deshalb immer an Beispielen getestet werden, die auch Grenzfälle enthalten. Für strukturierte Formate wie <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-HTML"><span class="xref std std-term">HTML</span></a> oder <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-XML"><span class="xref std std-term">XML</span></a> sind reguläre Ausdrücke ungeeignet, weil sie verschachtelte Elemente nicht zuverlässig erfassen. Dafür gibt es eigene Bibliotheken wie <a class="reference internal" href="../module_libraries/5-beautifulsoup.html"><span class="std std-doc">BeautifulSoup</span></a>.</p>
+</section>
+<section id="ubungen">
+<h2>Übungen<a class="headerlink" href="#ubungen" title="Link to this heading">#</a></h2>
+<p>Gegeben ist der Text <code class="docutils literal notranslate"><span class="pre">text</span> <span class="pre">=</span> <span class="pre">&quot;Im</span> <span class="pre">Jahr</span> <span class="pre">1525</span> <span class="pre">erhoben</span> <span class="pre">sich</span> <span class="pre">die</span> <span class="pre">Bauern,</span> <span class="pre">1789</span> <span class="pre">begann</span> <span class="pre">die</span> <span class="pre">Französische</span> <span class="pre">Revolution</span> <span class="pre">und</span> <span class="pre">1871</span> <span class="pre">wurde</span> <span class="pre">das</span> <span class="pre">Deutsche</span> <span class="pre">Kaiserreich</span> <span class="pre">gegründet.&quot;</span></code></p>
+<ol class="arabic simple">
+<li><p>Finden Sie alle Jahreszahlen im Text.</p></li>
+<li><p>Finden Sie alle Wörter, die mit einem Großbuchstaben beginnen.</p></li>
+<li><p>Zerlegen Sie den String <code class="docutils literal notranslate"><span class="pre">&quot;Erfurt,</span> <span class="pre">Weimar;</span> <span class="pre">Gotha,Jena&quot;</span></code> in eine Liste der Ortsnamen. Die Namen sind durch Kommas oder Semikolons getrennt, teils mit, teils ohne Leerzeichen.</p></li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Lösung</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;Im Jahr 1525 erhoben sich die Bauern, 1789 begann die Französische Revolution und 1871 wurde das Deutsche Kaiserreich gegründet.&quot;</span>
+
+<span class="c1"># 1. Jahreszahlen: vierstellige Zahlen</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\b\d</span><span class="si">{4}</span><span class="s2">\b&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+
+<span class="c1"># 2. Wörter mit Großbuchstaben am Anfang</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\b[A-ZÄÖÜ]\w*&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+
+<span class="c1"># 3. Ortsnamen trennen</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;[,;]\s*&quot;</span><span class="p">,</span> <span class="s2">&quot;Erfurt, Weimar; Gotha,Jena&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="weiterfuhrende-informationen-und-literatur">
+<h2>Weiterführende Informationen und Literatur<a class="headerlink" href="#weiterfuhrende-informationen-und-literatur" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Dokumentation des Moduls <code class="docutils literal notranslate"><span class="pre">re</span></code>: <a class="reference external" href="https://docs.python.org/3/library/re.html">https://docs.python.org/3/library/re.html</a></p></li>
+<li><p>Regular Expression HOWTO: <a class="reference external" href="https://docs.python.org/3/howto/regex.html">https://docs.python.org/3/howto/regex.html</a></p></li>
+<li><p>regex101, Editor zum Testen von Mustern: <a class="reference external" href="https://regex101.com">https://regex101.com</a></p></li>
+<li><p>Übersicht über Muster: <a class="reference external" href="https://www.rexegg.com/regex-quickstart.php">https://www.rexegg.com/regex-quickstart.php</a></p></li>
+</ul>
+</section>
+<section id="zitierte-literatur">
+<h2>Zitierte Literatur<a class="headerlink" href="#zitierte-literatur" title="Link to this heading">#</a></h2>
+<div class="docutils container" id="id2">
+<div role="list" class="citation-list">
+<div class="citation" id="id5" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">Fri06</a><span class="fn-bracket">]</span></span>
+<p>Jeffrey E. F. Friedl. <em>Mastering Regular Expressions</em>. O'Reilly, Sebastopol, 3 edition, 2006.</p>
+</div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -471,12 +757,12 @@ document.write(`
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="2-dateiverarbeitung.html"
+       href="2-1-arbeit_mit_strings.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Dateiverarbeitung: Dateien lesen/schreiben</p>
+        <p class="prev-next-title">Arbeit mit Strings</p>
       </div>
     </a>
     <a class="right-next"
@@ -494,6 +780,28 @@ document.write(`
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#muster-schreiben">Muster schreiben</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#das-modul-re">Das Modul <code class="docutils literal notranslate"><span class="pre">re</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-datumsangaben-in-briefen">Beispiel: Datumsangaben in Briefen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suchen-und-ersetzen">Suchen und Ersetzen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grenzen">Grenzen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ubungen">Übungen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen-und-literatur">Weiterführende Informationen und Literatur</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zitierte-literatur">Zitierte Literatur</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

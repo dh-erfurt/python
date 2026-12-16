@@ -60,7 +60,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/grundkonzepte_und_programmstruktur/6-kontrollstrukturen.82e64db6-9e9b-4d36-bfe0-892ee0ea3ada.js"></script>
+    <script defer="defer" src="../_static/tippy/grundkonzepte_und_programmstruktur/6-kontrollstrukturen.904cc9c0-dccd-4c70-8815-444a0e5fc8b0.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'grundkonzepte_und_programmstruktur/6-kontrollstrukturen';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -182,7 +182,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/1-hallo_welt.html">Hallo Welt!</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/2-erster_ueberblick_und_orientierung.html">Erster Überblick und Orientierung</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/3-python_installieren.html">Python installieren</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten (VS Code)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/5-umgang_mit_fehlern.html">Umgang mit Fehlern</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/6-programmierung_und_ki.html">KI als Hilfe beim Programmieren</a></li>
 </ul>
@@ -193,6 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/6-zeichenkodierung.html">Zeichenkodierung</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="current nav bd-sidenav">
@@ -227,6 +228,7 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/1-eingabe_und_ausgabe.html">Eingabe und Ausgabe</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-dateiverarbeitung.html">Dateiverarbeitung: Dateien lesen/schreiben</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-1-arbeit_mit_strings.html">Arbeit mit Strings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/3-regex.html">Reguläre Ausdrücke</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/4-tabellarische_daten_auswerten.html">Auswertung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/5-tabellarische_daten_visualisieren.html">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
@@ -460,7 +462,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#while-schleifen">while-Schleifen</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Grundstruktur</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Beispiel</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#nutzer-eingabe-mit-input">Nutzer-Eingabe mit <code class="docutils literal notranslate"><span class="pre">input()</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#eingaben-mit-input">Eingaben mit <code class="docutils literal notranslate"><span class="pre">input()</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Beispiel</a></li>
 </ul>
 </li>
@@ -486,6 +488,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiele">Beispiele</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#list-comprehensions">List Comprehensions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zusammenfassung">Zusammenfassung</a></li>
 </ul>
             </nav>
@@ -632,7 +635,7 @@ green
 <li><p>Am Ende wurden alle Elemente der Sequenz verarbeitet.</p></li>
 </ol>
 <p>Diese Funktionsweise kann man u.a. <a class="reference external" href="https://pythontutor.com/python-compiler.html">hier</a> visualisieren. Dazu einfach den Code kopieren und Schritt für Schritt ausführen lassen.</p>
-<p>Weitere Infos: For-Schleifen, <a class="reference external" href="https://www.w3schools.com/python/python_for_loops.asp">https://www.w3schools.com/python/python_for_loops.asp</a></p>
+<p>Weitere Infos: For-Schleifen, <a class="reference external" href="https://www.w3schools.com/python/python_for_loops.asp">https://www.w3schools.com/python/python_for_loops.asp</a>, <a class="reference external" href="https://docs.python.org/3/tutorial/controlflow.html#for-statements">Python-Dokumentation</a></p>
 </section>
 <section id="ubungen">
 <h4>Übungen<a class="headerlink" href="#ubungen" title="Link to this heading">#</a></h4>
@@ -802,13 +805,13 @@ x ist: 4
 <li><p>Schleife läuft, solange <code class="docutils literal notranslate"><span class="pre">x</span></code> kleiner als 5 ist</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">+=</span> <span class="pre">1</span></code>, Kurzschreibweise für <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">1</span></code>: erhöht x in jedem Schleifendurchlauf um 1 (Inkrement)</p></li>
 </ul>
-<p>Weitere Infos: while-Schleifen, <a class="reference external" href="https://www.w3schools.com/python/python_while_loops.asp">https://www.w3schools.com/python/python_while_loops.asp</a></p>
-<p>Sinnvoll ist der Einsatz einer <code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife beispielsweise, wenn die Anzahl der Wiederholungen nicht im Voraus feststeht (z. B., wenn der User zur Eingabe eines Wertes aufgefordert wird).</p>
+<p>Weitere Infos: while-Schleifen, <a class="reference external" href="https://www.w3schools.com/python/python_while_loops.asp">https://www.w3schools.com/python/python_while_loops.asp</a>, <a class="reference external" href="https://docs.python.org/3/reference/compound_stmts.html#the-while-statement">Python-Dokumentation</a></p>
+<p>Sinnvoll ist der Einsatz einer <code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife beispielsweise, wenn die Anzahl der Wiederholungen nicht im Voraus feststeht (z. B., wenn Nutzer*innen zur Eingabe eines Wertes aufgefordert werden).</p>
 </section>
-<section id="nutzer-eingabe-mit-input">
-<h4>Nutzer-Eingabe mit <code class="docutils literal notranslate"><span class="pre">input()</span></code><a class="headerlink" href="#nutzer-eingabe-mit-input" title="Link to this heading">#</a></h4>
+<section id="eingaben-mit-input">
+<h4>Eingaben mit <code class="docutils literal notranslate"><span class="pre">input()</span></code><a class="headerlink" href="#eingaben-mit-input" title="Link to this heading">#</a></h4>
 <p>Die Funktion <code class="docutils literal notranslate"><span class="pre">input()</span></code> ermöglicht es, Benutzereingaben über die Konsole entgegenzunehmen. Sie gibt den eingegebenen Text als String zurück, der anschließend im Programm weiterverarbeitet werden kann.</p>
-<p>Weitere Infos:Python input() Function, <a class="reference external" href="https://www.w3schools.com/python/ref_func_input.asp">https://www.w3schools.com/python/ref_func_input.asp</a></p>
+<p>Weitere Infos: Python input() Function, <a class="reference external" href="https://www.w3schools.com/python/ref_func_input.asp">https://www.w3schools.com/python/ref_func_input.asp</a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#input">Python-Dokumentation</a></p>
 <section id="id5">
 <h5>Beispiel<a class="headerlink" href="#id5" title="Link to this heading">#</a></h5>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">korrektes_passwort</span> <span class="o">=</span> <span class="s2">&quot;geheim&quot;</span>
@@ -886,7 +889,7 @@ Kaffeemaschine leer. Bitte nachfüllen.
 </div>
 <section id="beispiel-while-schleife">
 <h3>Beispiel: <code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife<a class="headerlink" href="#beispiel-while-schleife" title="Link to this heading">#</a></h3>
-<p>Wenn wir mit einer <code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife eine Sequenz durchgehen und auf einzelne Elemente zugreifen wollen, müssen wir diese über den Index holen.</p>
+<p>Soll mit einer <code class="docutils literal notranslate"><span class="pre">while</span></code>-Schleife eine Sequenz durchlaufen werden, muss auf die einzelnen Elemente über den Index zugegriffen werden.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tiere</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Hund&quot;</span><span class="p">,</span> <span class="s2">&quot;Katze&quot;</span><span class="p">,</span> <span class="s2">&quot;Maus&quot;</span><span class="p">]</span>
@@ -1047,6 +1050,56 @@ Platz C4
 </div>
 </section>
 </section>
+<section id="list-comprehensions">
+<h2>List Comprehensions<a class="headerlink" href="#list-comprehensions" title="Link to this heading">#</a></h2>
+<p>Häufig wird eine <code class="docutils literal notranslate"><span class="pre">for</span></code>-Schleife nur verwendet, um aus einer Liste eine neue Liste zu erzeugen, etwa nur mit bestimmten Elementen oder mit veränderten Werten. Dafür bietet Python eine Kurzschreibweise, die <em>List Comprehension</em>. Sie fasst Schleife, optionale Bedingung und neue Liste in einer Zeile zusammen:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">neue_liste</span> <span class="o">=</span> <span class="p">[</span><span class="n">ausdruck</span> <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">sequenz</span> <span class="k">if</span> <span class="n">bedingung</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Die beiden folgenden Varianten erzeugen dieselbe Liste der geraden Zahlen:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">zahlen</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+
+<span class="c1"># mit einer for-Schleife</span>
+<span class="n">gerade_zahlen</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">zahl</span> <span class="ow">in</span> <span class="n">zahlen</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">zahl</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">gerade_zahlen</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">zahl</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gerade_zahlen</span><span class="p">)</span>
+
+<span class="c1"># als List Comprehension</span>
+<span class="n">gerade_zahlen</span> <span class="o">=</span> <span class="p">[</span><span class="n">zahl</span> <span class="k">for</span> <span class="n">zahl</span> <span class="ow">in</span> <span class="n">zahlen</span> <span class="k">if</span> <span class="n">zahl</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gerade_zahlen</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[4, 8, 2]
+[4, 8, 2]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Die Bedingung ist optional. Ohne sie wird jedes Element umgewandelt:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">woerter</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Apfel&quot;</span><span class="p">,</span> <span class="s2">&quot;Banane&quot;</span><span class="p">,</span> <span class="s2">&quot;Kirsche&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">wort</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">wort</span> <span class="ow">in</span> <span class="n">woerter</span><span class="p">])</span>     <span class="c1"># [&#39;APFEL&#39;, &#39;BANANE&#39;, &#39;KIRSCHE&#39;]</span>
+
+<span class="nb">print</span><span class="p">([</span><span class="n">zahl</span> <span class="o">*</span> <span class="n">zahl</span> <span class="k">for</span> <span class="n">zahl</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)])</span>  <span class="c1"># [1, 4, 9, 16, 25]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;APFEL&#39;, &#39;BANANE&#39;, &#39;KIRSCHE&#39;]
+[1, 4, 9, 16, 25]
+</pre></div>
+</div>
+</div>
+</div>
+<p>List Comprehensions sind kürzer, aber nicht immer leichter zu lesen. Für komplexere Abläufe mit mehreren Schritten ist eine gewöhnliche Schleife meist übersichtlicher.</p>
+</section>
 <section id="zusammenfassung">
 <h2>Zusammenfassung<a class="headerlink" href="#zusammenfassung" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -1154,7 +1207,7 @@ Platz C4
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#while-schleifen">while-Schleifen</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Grundstruktur</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Beispiel</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#nutzer-eingabe-mit-input">Nutzer-Eingabe mit <code class="docutils literal notranslate"><span class="pre">input()</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#eingaben-mit-input">Eingaben mit <code class="docutils literal notranslate"><span class="pre">input()</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Beispiel</a></li>
 </ul>
 </li>
@@ -1180,6 +1233,7 @@ Platz C4
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiele">Beispiele</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#list-comprehensions">List Comprehensions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zusammenfassung">Zusammenfassung</a></li>
 </ul>
   </nav></div>

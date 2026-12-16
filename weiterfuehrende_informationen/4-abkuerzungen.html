@@ -60,7 +60,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/weiterfuehrende_informationen/4-abkuerzungen.53991489-089c-4317-8d96-1a7cdbf324a2.js"></script>
+    <script defer="defer" src="../_static/tippy/weiterfuehrende_informationen/4-abkuerzungen.1a97421f-06ab-4f02-9edd-9aa06e0d426b.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'weiterfuehrende_informationen/4-abkuerzungen';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -181,7 +181,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/1-hallo_welt.html">Hallo Welt!</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/2-erster_ueberblick_und_orientierung.html">Erster Überblick und Orientierung</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/3-python_installieren.html">Python installieren</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten (VS Code)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/5-umgang_mit_fehlern.html">Umgang mit Fehlern</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/6-programmierung_und_ki.html">KI als Hilfe beim Programmieren</a></li>
 </ul>
@@ -192,6 +192,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/6-zeichenkodierung.html">Zeichenkodierung</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -226,6 +227,7 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/1-eingabe_und_ausgabe.html">Eingabe und Ausgabe</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-dateiverarbeitung.html">Dateiverarbeitung: Dateien lesen/schreiben</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-1-arbeit_mit_strings.html">Arbeit mit Strings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/3-regex.html">Reguläre Ausdrücke</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/4-tabellarische_daten_auswerten.html">Auswertung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/5-tabellarische_daten_visualisieren.html">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
@@ -440,6 +442,8 @@ document.write(`
 <dl class="simple glossary">
 <dt id="term-API">API<a class="headerlink" href="#term-API" title="Link to this term">#</a></dt><dd><p>Application Programming Interface, Programmierschnittstelle, über die Programme miteinander kommunizieren und Daten austauschen (vgl. <a class="reference internal" href="../anwendungsbeispiele/6-api_verwenden.html"><span class="std std-doc">APIs</span></a>)</p>
 </dd>
+<dt id="term-ASCII">ASCII<a class="headerlink" href="#term-ASCII" title="Link to this term">#</a></dt><dd><p>American Standard Code for Information Interchange, 7-Bit-Zeichenkodierung für 128 Zeichen (vgl. <a class="reference internal" href="../hintergruende/6-zeichenkodierung.html"><span class="std std-doc">Zeichenkodierung</span></a>)</p>
+</dd>
 <dt id="term-CSS">CSS<a class="headerlink" href="#term-CSS" title="Link to this term">#</a></dt><dd><p>Cascading Style Sheets, Sprache zur Gestaltung von Webseiten</p>
 </dd>
 <dt id="term-CSV">CSV<a class="headerlink" href="#term-CSV" title="Link to this term">#</a></dt><dd><p>Comma-Separated Values, Textformat für tabellarische Daten, deren Werte durch Kommas getrennt sind (vgl. <a class="reference internal" href="../anwendungsbeispiele/2-dateiverarbeitung.html"><span class="std std-doc">Dateiverarbeitung</span></a>)</p>
@@ -466,7 +470,7 @@ document.write(`
 </dd>
 <dt id="term-URL">URL<a class="headerlink" href="#term-URL" title="Link to this term">#</a></dt><dd><p>Uniform Resource Locator, Adresse einer Ressource im Web</p>
 </dd>
-<dt id="term-UTF-8">UTF-8<a class="headerlink" href="#term-UTF-8" title="Link to this term">#</a></dt><dd><p>Verbreitete Zeichenkodierung für Unicode (vgl. <a class="reference internal" href="../anwendungsbeispiele/2-dateiverarbeitung.html"><span class="std std-doc">Dateiverarbeitung</span></a>)</p>
+<dt id="term-UTF-8">UTF-8<a class="headerlink" href="#term-UTF-8" title="Link to this term">#</a></dt><dd><p>Verbreitete Speicherform für Unicode-Zeichen (vgl. <a class="reference internal" href="../hintergruende/6-zeichenkodierung.html"><span class="std std-doc">Zeichenkodierung</span></a>)</p>
 </dd>
 <dt id="term-XML">XML<a class="headerlink" href="#term-XML" title="Link to this term">#</a></dt><dd><p>Extensible Markup Language, Auszeichnungssprache für strukturierte Daten (vgl. <a class="reference internal" href="../module_libraries/5-beautifulsoup.html"><span class="std std-doc">BeautifulSoup</span></a>)</p>
 </dd>

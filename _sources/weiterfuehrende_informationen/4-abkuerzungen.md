@@ -3,6 +3,9 @@
 ```{glossary}
 :sorted:
 
+ASCII
+  American Standard Code for Information Interchange, 7-Bit-Zeichenkodierung für 128 Zeichen (vgl. [Zeichenkodierung](../hintergruende/6-zeichenkodierung.ipynb))
+
 API
   Application Programming Interface, Programmierschnittstelle, über die Programme miteinander kommunizieren und Daten austauschen (vgl. [APIs](../anwendungsbeispiele/6-api_verwenden.ipynb))
 
@@ -46,7 +49,7 @@ URL
   Uniform Resource Locator, Adresse einer Ressource im Web
 
 UTF-8
-  Verbreitete Zeichenkodierung für Unicode (vgl. [Dateiverarbeitung](../anwendungsbeispiele/2-dateiverarbeitung.ipynb))
+  Verbreitete Speicherform für Unicode-Zeichen (vgl. [Zeichenkodierung](../hintergruende/6-zeichenkodierung.ipynb))
 
 XML
   Extensible Markup Language, Auszeichnungssprache für strukturierte Daten (vgl. [BeautifulSoup](../module_libraries/5-beautifulsoup.ipynb))

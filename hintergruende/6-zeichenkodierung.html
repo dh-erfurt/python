@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Zeichenkodierung &#8212; Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f9176c64" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
+    <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
+    <script defer="defer" src="../_static/tippy/hintergruende/6-zeichenkodierung.159d851d-b5ec-43ee-ab36-d8c23bc7268f.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'hintergruende/6-zeichenkodierung';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Grundlegende Syntax" href="../grundkonzepte_und_programmstruktur/1-grundlegende_syntax.html" />
+    <link rel="prev" title="Boolesche Logik &amp; Boolesche Algebra" href="5-Boolesche-Logik.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../home.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Python</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../home.html">
+                    Einführung in die Programmierung mit Python
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Erste Schritte</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/1-hallo_welt.html">Hallo Welt!</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/2-erster_ueberblick_und_orientierung.html">Erster Überblick und Orientierung</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/3-python_installieren.html">Python installieren</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/5-umgang_mit_fehlern.html">Umgang mit Fehlern</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/6-programmierung_und_ki.html">KI als Hilfe beim Programmieren</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hintergründe</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1-programmiersprache.html">Die Programmiersprache Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="2-entwicklung_programmiersprachen_und_rechenmaschinen.html">Überblick zur Entwicklung von Rechenmaschinen und Programmiersprachen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4-programmierparadigmen.html">Programmierparadigmen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Zeichenkodierung</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/1-grundlegende_syntax.html">Grundlegende Syntax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/2-datentypen.html">Datentypen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/3-datenstrukturen.html">Datenstrukturen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/4-operatoren.html">Operatoren</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/5-funktionen.html">Funktionen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/6-kontrollstrukturen.html">Kontrollstrukturen</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/7-fehlerbehandlung.html">Fehlerbehandlung</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/7-1-exceptions.html">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/7-2-debugging.html">Debugging</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/8-objekte_und_modellierung.html">Objekte und Modellierung</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/8-1-modellierung.html">Modellierung</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../grundkonzepte_und_programmstruktur/8-2-klassen.html">Klassen</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module, Libraries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../module_libraries/1-built-in_python_module.html">Built-in Python-Module</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../module_libraries/2-libraries.html">Libraries</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module_libraries/3-numpy.html">NumPy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module_libraries/4-spacy.html">spaCy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module_libraries/5-beautifulsoup.html">BeautifulSoup</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Anwendungsbeispiele</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/1-eingabe_und_ausgabe.html">Eingabe und Ausgabe</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-dateiverarbeitung.html">Dateiverarbeitung: Dateien lesen/schreiben</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-1-arbeit_mit_strings.html">Arbeit mit Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/3-regex.html">Reguläre Ausdrücke</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/4-tabellarische_daten_auswerten.html">Auswertung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/5-tabellarische_daten_visualisieren.html">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/6-api_verwenden.html">APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/7-webscraping.html">Webscraping</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Weiterführende Informationen</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/2-webressourcen_und_buecher.html">Webressourcen und Bücher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html">Bibliografie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/3-abbildungsverzeichnis.html">Abbildungsverzeichnis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html">Abkürzungen</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/dh-erfurt/python" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/dh-erfurt/python/issues/new?title=Issue%20on%20page%20%2Fhintergruende/6-zeichenkodierung.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/hintergruende/6-zeichenkodierung.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Zeichenkodierung</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ascii-und-unicode">ASCII und Unicode</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings-und-bytes">Strings und Bytes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kodierung-beim-lesen-und-schreiben-von-dateien">Kodierung beim Lesen und Schreiben von Dateien</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#besonderheiten-historischer-texte">Besonderheiten historischer Texte</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ubung">Übung</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen">Weiterführende Informationen</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="zeichenkodierung">
+<h1>Zeichenkodierung<a class="headerlink" href="#zeichenkodierung" title="Link to this heading">#</a></h1>
+<p>Computer speichern alle Daten als Folgen von Bits, also von Werten, die nur 0 oder 1 sein können. Acht Bits bilden ein Byte. Dass Computer mit zwei Zuständen arbeiten, liegt an ihrer Hardware: Transistoren unterscheiden zuverlässig zwischen „Strom fließt“ und „Strom fließt nicht“, und die <a class="reference internal" href="5-Boolesche-Logik.html"><span class="std std-doc">Boolesche Logik</span></a> beschreibt, wie sich solche Werte verknüpfen lassen. Damit auch Texte gespeichert werden können, muss festgelegt sein, welche Bitfolge für welches Zeichen steht. Diese Festlegung heißt Zeichenkodierung.</p>
+<p>Ausführlicher, auch mit Blick auf historische Texte, behandelt die <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-OER"><span class="xref std std-term">OER</span></a> <a class="reference external" href="https://dh-erfurt.github.io/digital-history/theorie/python.html">Digital History</a> das Thema.</p>
+<section id="ascii-und-unicode">
+<h2>ASCII und Unicode<a class="headerlink" href="#ascii-und-unicode" title="Link to this heading">#</a></h2>
+<p>Der in den 1960er Jahren entstandene <em>American Standard Code for Information Interchange</em> (<a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-ASCII"><span class="xref std std-term">ASCII</span></a>) verwendet sieben Bits und kann damit 128 Zeichen darstellen: die lateinischen Buchstaben ohne Umlaute, Ziffern, Satzzeichen und Steuerzeichen. Für andere Sprachen entstanden zahlreiche Erweiterungen, die untereinander nicht kompatibel waren, etwa <em>Latin-1</em> für westeuropäische Sprachen.</p>
+<p>Der seit Ende der 1980er Jahre entwickelte Standard <a class="reference external" href="https://home.unicode.org">Unicode</a> weist dagegen jedem Zeichen aller Schriftsysteme eine eindeutige Nummer zu, den sogenannten <em>Codepoint</em>, etwa U+00E4 für „ä“. Wie diese Nummern als Bytes gespeichert werden, legen verschiedene Speicherformen fest. Die verbreitetste ist <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-UTF-8"><span class="xref std std-term">UTF-8</span></a>, die sich als Standard im Web durchgesetzt hat. UTF-8 speichert die ASCII-Zeichen mit einem Byte und alle anderen Zeichen mit zwei bis vier Bytes.</p>
+<p>Python verwendet für Strings Unicode. Mit <code class="docutils literal notranslate"><span class="pre">ord()</span></code> erhält man den Codepoint eines Zeichens, mit <code class="docutils literal notranslate"><span class="pre">chr()</span></code> das Zeichen zu einem Codepoint:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="s2">&quot;a&quot;</span><span class="p">))</span>     <span class="c1"># 97</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="s2">&quot;ä&quot;</span><span class="p">))</span>     <span class="c1"># 228, hexadezimal 00E4</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="mi">228</span><span class="p">))</span>     <span class="c1"># ä</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ſ&quot;</span><span class="p">)</span>     <span class="c1"># Zeichen über seinen Codepoint angeben: langes s</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>97
+228
+ä
+ſ
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="strings-und-bytes">
+<h2>Strings und Bytes<a class="headerlink" href="#strings-und-bytes" title="Link to this heading">#</a></h2>
+<p>Solange ein Text in einem Python-Programm verarbeitet wird, liegt er als String vor. Erst wenn er gespeichert oder übertragen wird, muss er in Bytes umgewandelt werden. Diese Umwandlung heißt Kodieren (<code class="docutils literal notranslate"><span class="pre">encode()</span></code>), der umgekehrte Weg Dekodieren (<code class="docutils literal notranslate"><span class="pre">decode()</span></code>):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;Grüße&quot;</span>
+<span class="n">daten</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">daten</span><span class="p">)</span>                  <span class="c1"># b&#39;Gr\xc3\xbc\xc3\x9fe&#39;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">daten</span><span class="p">))</span>  <span class="c1"># 5 Zeichen, aber 7 Bytes</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">daten</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>  <span class="c1"># Grüße</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>b&#39;Gr\xc3\xbc\xc3\x9fe&#39;
+5 7
+Grüße
+</pre></div>
+</div>
+</div>
+</div>
+<p>Wird beim Dekodieren eine andere Kodierung angenommen als beim Kodieren, entstehen falsch dargestellte Zeichen. Das bekannte Muster „Ã¼“ statt „ü“ ist ein typisches Zeichen dafür, dass ein UTF-8-Text als Latin-1 gelesen wurde. Lässt sich eine Bytefolge gar nicht dekodieren, löst Python einen <code class="docutils literal notranslate"><span class="pre">UnicodeDecodeError</span></code> aus.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">daten</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;latin-1&quot;</span><span class="p">))</span>   <span class="c1"># GrÃ¼Ãe</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">daten</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;ascii&quot;</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">UnicodeDecodeError</span> <span class="k">as</span> <span class="n">fehler</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Fehler:&quot;</span><span class="p">,</span> <span class="n">fehler</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>GrÃ¼Ãe
+Fehler: &#39;ascii&#39; codec can&#39;t decode byte 0xc3 in position 2: ordinal not in range(128)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="kodierung-beim-lesen-und-schreiben-von-dateien">
+<h2>Kodierung beim Lesen und Schreiben von Dateien<a class="headerlink" href="#kodierung-beim-lesen-und-schreiben-von-dateien" title="Link to this heading">#</a></h2>
+<p>Beim Öffnen einer Datei sollte die Kodierung immer ausdrücklich angegeben werden (vgl. <a class="reference internal" href="../anwendungsbeispiele/2-dateiverarbeitung.html"><span class="std std-doc">Dateiverarbeitung</span></a>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;briefe.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">datei</span><span class="p">:</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">datei</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Ohne diese Angabe verwendet Python die Standardkodierung des Betriebssystems. Unter Windows ist das häufig nicht UTF-8, sodass dasselbe Programm auf verschiedenen Rechnern unterschiedliche Ergebnisse liefern kann. Stammt eine Datei aus einer älteren Anwendung und lässt sie sich nicht als UTF-8 lesen, kann man versuchen, sie mit <code class="docutils literal notranslate"><span class="pre">encoding=&quot;latin-1&quot;</span></code> oder <code class="docutils literal notranslate"><span class="pre">encoding=&quot;cp1252&quot;</span></code> zu öffnen.</p>
+</section>
+<section id="besonderheiten-historischer-texte">
+<h2>Besonderheiten historischer Texte<a class="headerlink" href="#besonderheiten-historischer-texte" title="Link to this heading">#</a></h2>
+<p>Historische Texte enthalten häufig Zeichen, die heute nicht mehr gebräuchlich sind, etwa das lange s (ſ) in Drucken der Frühen Neuzeit. Solche Zeichen haben eigene Codepoints und werden in digitalisierten Texten oft beibehalten. Für eine Suche oder Auswertung kann es sinnvoll sein, sie zu vereinheitlichen. Diese Entscheidung sollte dokumentiert werden, damit nachvollziehbar bleibt, wie der ursprüngliche Text aussah.</p>
+<p>Hinzu kommt, dass manche Zeichen in Unicode auf zwei Arten dargestellt werden können: „ä“ als ein einzelnes Zeichen oder als „a“ mit einem nachgestellten Trema. Für das Auge sehen beide gleich aus, für Python sind es verschiedene Strings. Das Modul <code class="docutils literal notranslate"><span class="pre">unicodedata</span></code> kann solche Varianten mit <code class="docutils literal notranslate"><span class="pre">normalize()</span></code> in eine einheitliche Form bringen.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Deſſen Haus iſt groß&quot;</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;ſ&quot;</span><span class="p">,</span> <span class="s2">&quot;s&quot;</span><span class="p">))</span>
+
+<span class="n">zeichen_1</span> <span class="o">=</span> <span class="s2">&quot;ä&quot;</span>          <span class="c1"># ein Zeichen</span>
+<span class="n">zeichen_2</span> <span class="o">=</span> <span class="s2">&quot;ä&quot;</span>    <span class="c1"># a mit kombinierendem Trema</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">zeichen_1</span> <span class="o">==</span> <span class="n">zeichen_2</span><span class="p">)</span>                                  <span class="c1"># False</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">zeichen_1</span> <span class="o">==</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">&quot;NFC&quot;</span><span class="p">,</span> <span class="n">zeichen_2</span><span class="p">))</span>    <span class="c1"># True</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Dessen Haus ist groß
+False
+True
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ubung">
+<h2>Übung<a class="headerlink" href="#ubung" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Ermitteln Sie die Codepoints der Zeichen in dem Wort „Straße“.</p></li>
+<li><p>Wie viele Bytes benötigt das Wort in UTF-8, wie viele in Latin-1?</p></li>
+<li><p>Ein Text wurde fehlerhaft eingelesen und lautet <code class="docutils literal notranslate"><span class="pre">&quot;MÃ¼nchen&quot;</span></code>. Stellen Sie den ursprünglichen Text wieder her.</p></li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Lösung</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wort</span> <span class="o">=</span> <span class="s2">&quot;Straße&quot;</span>
+
+<span class="c1"># 1. Codepoints</span>
+<span class="k">for</span> <span class="n">zeichen</span> <span class="ow">in</span> <span class="n">wort</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">zeichen</span><span class="p">,</span> <span class="nb">ord</span><span class="p">(</span><span class="n">zeichen</span><span class="p">))</span>
+
+<span class="c1"># 2. Länge in Bytes</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wort</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)))</span>     <span class="c1"># 7, weil ß zwei Bytes braucht</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wort</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;latin-1&quot;</span><span class="p">)))</span>   <span class="c1"># 6</span>
+
+<span class="c1"># 3. Falsch gelesenen Text reparieren:</span>
+<span class="c1"># erst wieder in die Bytes zurückverwandeln, dann richtig dekodieren</span>
+<span class="n">falsch</span> <span class="o">=</span> <span class="s2">&quot;MÃ¼nchen&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">falsch</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;latin-1&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>   <span class="c1"># München</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="weiterfuhrende-informationen">
+<h2>Weiterführende Informationen<a class="headerlink" href="#weiterfuhrende-informationen" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Unicode HOWTO der Python-Dokumentation: <a class="reference external" href="https://docs.python.org/3/howto/unicode.html">https://docs.python.org/3/howto/unicode.html</a></p></li>
+<li><p>Unicode-Zeichen nachschlagen: <a class="reference external" href="https://www.compart.com/de/unicode/">https://www.compart.com/de/unicode/</a></p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./hintergruende"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="5-Boolesche-Logik.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Boolesche Logik &amp; Boolesche Algebra</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../grundkonzepte_und_programmstruktur/1-grundlegende_syntax.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Grundlegende Syntax</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ascii-und-unicode">ASCII und Unicode</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings-und-bytes">Strings und Bytes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kodierung-beim-lesen-und-schreiben-von-dateien">Kodierung beim Lesen und Schreiben von Dateien</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#besonderheiten-historischer-texte">Besonderheiten historischer Texte</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ubung">Übung</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen">Weiterführende Informationen</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By <a href="https://github.com/dh-erfurt">Digital Humanities Erfurt</a>
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025–2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -60,7 +60,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/module_libraries/2-libraries.f7efa00e-111b-4ed7-ac24-3b2a5e980d21.js"></script>
+    <script defer="defer" src="../_static/tippy/module_libraries/2-libraries.d0a9af1a-878f-4d28-a88e-df0e220f58ae.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'module_libraries/2-libraries';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -182,7 +182,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/1-hallo_welt.html">Hallo Welt!</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/2-erster_ueberblick_und_orientierung.html">Erster Überblick und Orientierung</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/3-python_installieren.html">Python installieren</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten (VS Code)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/5-umgang_mit_fehlern.html">Umgang mit Fehlern</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/6-programmierung_und_ki.html">KI als Hilfe beim Programmieren</a></li>
 </ul>
@@ -193,6 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/6-zeichenkodierung.html">Zeichenkodierung</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -227,6 +228,7 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/1-eingabe_und_ausgabe.html">Eingabe und Ausgabe</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-dateiverarbeitung.html">Dateiverarbeitung: Dateien lesen/schreiben</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-1-arbeit_mit_strings.html">Arbeit mit Strings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/3-regex.html">Reguläre Ausdrücke</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/4-tabellarische_daten_auswerten.html">Auswertung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/5-tabellarische_daten_visualisieren.html">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
@@ -435,6 +437,8 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel">Beispiel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pakete-verwalten-mit-pip">Pakete verwalten mit <code class="docutils literal notranslate"><span class="pre">pip</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#virtuelle-umgebungen">Virtuelle Umgebungen</a></li>
 </ul>
             </nav>
         </div>
@@ -472,6 +476,31 @@ document.write(`
 <span class="n">lib_ascii_art</span><span class="o">.</span><span class="n">tprint</span><span class="p">(</span><span class="s2">&quot;Hello World!&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
+</section>
+<section id="pakete-verwalten-mit-pip">
+<h2>Pakete verwalten mit <code class="docutils literal notranslate"><span class="pre">pip</span></code><a class="headerlink" href="#pakete-verwalten-mit-pip" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pip</span></code> ist der Paketmanager von Python und wird zusammen mit Python installiert. Die Befehle werden im Terminal eingegeben, nicht im Python-Code:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>requests<span class="w">     </span><span class="c1"># Paket installieren</span>
+pip<span class="w"> </span>list<span class="w">                 </span><span class="c1"># installierte Pakete anzeigen</span>
+pip<span class="w"> </span>show<span class="w"> </span>requests<span class="w">        </span><span class="c1"># Informationen zu einem Paket</span>
+pip<span class="w"> </span>uninstall<span class="w"> </span>requests<span class="w">   </span><span class="c1"># Paket entfernen</span>
+</pre></div>
+</div>
+<p>Unter macOS und Linux heißt der Befehl häufig <code class="docutils literal notranslate"><span class="pre">pip3</span></code>. Sicherer ist die Schreibweise <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">requests</span></code>, weil <code class="docutils literal notranslate"><span class="pre">pip</span></code> dann garantiert zu der Python-Version gehört, die mit <code class="docutils literal notranslate"><span class="pre">python</span></code> gestartet wird. In einem Notebook kann ein Paket direkt in einer Codezelle mit <code class="docutils literal notranslate"><span class="pre">%pip</span> <span class="pre">install</span> <span class="pre">requests</span></code> installiert werden.</p>
+<p>Welche Pakete ein Projekt benötigt, wird üblicherweise in einer Datei <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> festgehalten, die alle Pakete zeilenweise auflistet. Mit <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-r</span> <span class="pre">requirements.txt</span></code> lassen sich alle auf einmal installieren.</p>
+</section>
+<section id="virtuelle-umgebungen">
+<h2>Virtuelle Umgebungen<a class="headerlink" href="#virtuelle-umgebungen" title="Link to this heading">#</a></h2>
+<p>Verschiedene Projekte benötigen oft verschiedene Bibliotheken oder verschiedene Versionen derselben Bibliothek. Damit sie sich nicht gegenseitig stören, legt man für jedes Projekt eine eigene virtuelle Umgebung (<em>virtual environment</em>) an. Pakete, die in einer aktivierten Umgebung installiert werden, stehen nur dort zur Verfügung.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w">          </span><span class="c1"># Umgebung im Projektordner anlegen</span>
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">     </span><span class="c1"># aktivieren unter macOS und Linux</span>
+.venv<span class="se">\S</span>cripts<span class="se">\a</span>ctivate<span class="w">        </span><span class="c1"># aktivieren unter Windows</span>
+pip<span class="w"> </span>install<span class="w"> </span>requests<span class="w">          </span><span class="c1"># installiert nur in diese Umgebung</span>
+deactivate<span class="w">                    </span><span class="c1"># Umgebung wieder verlassen</span>
+</pre></div>
+</div>
+<p>VS Code erkennt eine virtuelle Umgebung im Projektordner und bietet an, sie zu verwenden. In CoCalc und Colab ist meist keine eigene Umgebung nötig, weil dort jedes Projekt ohnehin getrennt läuft.</p>
+<p>Weitere Informationen: <a class="reference external" href="https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/">Installing packages using pip and virtual environments</a></p>
 </section>
 <div class="toctree-wrapper compound">
 </div>
@@ -542,6 +571,8 @@ document.write(`
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel">Beispiel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pakete-verwalten-mit-pip">Pakete verwalten mit <code class="docutils literal notranslate"><span class="pre">pip</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#virtuelle-umgebungen">Virtuelle Umgebungen</a></li>
 </ul>
   </nav></div>
 

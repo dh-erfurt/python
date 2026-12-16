@@ -60,11 +60,11 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/hintergruende/5-Boolesche-Logik.becda41e-86dc-4dfe-afa8-a28dbbc74d10.js"></script>
+    <script defer="defer" src="../_static/tippy/hintergruende/5-Boolesche-Logik.a486ccab-dc36-4943-85b4-aa154c08877d.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'hintergruende/5-Boolesche-Logik';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Grundlegende Syntax" href="../grundkonzepte_und_programmstruktur/1-grundlegende_syntax.html" />
+    <link rel="next" title="Zeichenkodierung" href="6-zeichenkodierung.html" />
     <link rel="prev" title="Programmierparadigmen" href="4-programmierparadigmen.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -182,7 +182,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/1-hallo_welt.html">Hallo Welt!</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/2-erster_ueberblick_und_orientierung.html">Erster Überblick und Orientierung</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/3-python_installieren.html">Python installieren</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten (VS Code)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/5-umgang_mit_fehlern.html">Umgang mit Fehlern</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/6-programmierung_und_ki.html">KI als Hilfe beim Programmieren</a></li>
 </ul>
@@ -193,6 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="4-programmierparadigmen.html">Programmierparadigmen</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Boolesche Logik &amp; Boolesche Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6-zeichenkodierung.html">Zeichenkodierung</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -227,6 +228,7 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/1-eingabe_und_ausgabe.html">Eingabe und Ausgabe</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-dateiverarbeitung.html">Dateiverarbeitung: Dateien lesen/schreiben</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-1-arbeit_mit_strings.html">Arbeit mit Strings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/3-regex.html">Reguläre Ausdrücke</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/4-tabellarische_daten_auswerten.html">Auswertung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/5-tabellarische_daten_visualisieren.html">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
@@ -436,7 +438,7 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boolesche-ausdrucke-und-operatoren">Boolesche Ausdrücke und Operatoren</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-in-python">Beispiel in Python</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wo-begegnet-uns-boolesche-logik">Wo begegnet uns Boolesche Logik?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wo-begegnet-boolesche-logik-im-alltag">Wo begegnet Boolesche Logik im Alltag?</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zitierte-literatur">Zitierte Literatur</a></li>
@@ -454,7 +456,7 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="boolesche-logik-boolesche-algebra">
 <h1>Boolesche Logik &amp; Boolesche Algebra<a class="headerlink" href="#boolesche-logik-boolesche-algebra" title="Link to this heading">#</a></h1>
 <p>Die Boolesche Algebra wurde im 19. Jahrhundert vom englischen Mathematiker George Boole entwickelt <span id="id1">[<a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html#id2" title="George Boole. An Investigation of the Laws of Thought, on Which Are Founded the Mathematical Theories of Logic and Probabilities. Walton and Maberly, London, 1854.">Boo54</a>]</span>. Sie ist ein mathematisches System, das auf Logik basiert und bildet die Grundlage für digitale Schaltungen und die logische Steuerung von Programmen.</p>
-<p>In der Programmierung begegnen wir boolescher Logik vor allem in Bedingungen und Entscheidungsstrukturen.</p>
+<p>In der Programmierung begegnet boolesche Logik vor allem in Bedingungen und Entscheidungsstrukturen.</p>
 <section id="boolesche-ausdrucke-und-operatoren">
 <h2>Boolesche Ausdrücke und Operatoren<a class="headerlink" href="#boolesche-ausdrucke-und-operatoren" title="Link to this heading">#</a></h2>
 <p>Ein Boolescher Ausdruck kann nur zwei Werte annehmen:</p>
@@ -490,8 +492,8 @@ False
 </div>
 </div>
 </section>
-<section id="wo-begegnet-uns-boolesche-logik">
-<h3>Wo begegnet uns Boolesche Logik?<a class="headerlink" href="#wo-begegnet-uns-boolesche-logik" title="Link to this heading">#</a></h3>
+<section id="wo-begegnet-boolesche-logik-im-alltag">
+<h3>Wo begegnet Boolesche Logik im Alltag?<a class="headerlink" href="#wo-begegnet-boolesche-logik-im-alltag" title="Link to this heading">#</a></h3>
 <p>Boolesche Logik taucht überall auf, wo Such- und Filterfunktionen, Entscheidungen oder Verzweigungen benötigt werden. Ein konkretes Beispiel aus dem Alltag ist die Suche in Bibliothekskatalogen (s. <a class="reference internal" href="#opac"><span class="std std-numref">Fig. 9</span></a>).</p>
 <p>Im UB-Katalog kann man Suchbegriffe kombinieren, z. B.</p>
 <ul class="simple">
@@ -560,11 +562,11 @@ False
       </div>
     </a>
     <a class="right-next"
-       href="../grundkonzepte_und_programmstruktur/1-grundlegende_syntax.html"
+       href="6-zeichenkodierung.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Grundlegende Syntax</p>
+        <p class="prev-next-title">Zeichenkodierung</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -586,7 +588,7 @@ False
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boolesche-ausdrucke-und-operatoren">Boolesche Ausdrücke und Operatoren</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#beispiel-in-python">Beispiel in Python</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wo-begegnet-uns-boolesche-logik">Wo begegnet uns Boolesche Logik?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wo-begegnet-boolesche-logik-im-alltag">Wo begegnet Boolesche Logik im Alltag?</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zitierte-literatur">Zitierte Literatur</a></li>

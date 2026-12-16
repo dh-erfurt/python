@@ -60,7 +60,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/module_libraries/4-spacy.f8976a97-0d1a-4089-b302-13e38107172c.js"></script>
+    <script defer="defer" src="../_static/tippy/module_libraries/4-spacy.c4e8b482-8695-4ea1-bd55-6bc5f58f3aff.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'module_libraries/4-spacy';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -182,7 +182,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/1-hallo_welt.html">Hallo Welt!</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/2-erster_ueberblick_und_orientierung.html">Erster Überblick und Orientierung</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/3-python_installieren.html">Python installieren</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten (VS Code)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/5-umgang_mit_fehlern.html">Umgang mit Fehlern</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/6-programmierung_und_ki.html">KI als Hilfe beim Programmieren</a></li>
 </ul>
@@ -193,6 +193,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/6-zeichenkodierung.html">Zeichenkodierung</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -227,6 +228,7 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/1-eingabe_und_ausgabe.html">Eingabe und Ausgabe</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-dateiverarbeitung.html">Dateiverarbeitung: Dateien lesen/schreiben</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-1-arbeit_mit_strings.html">Arbeit mit Strings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/3-regex.html">Reguläre Ausdrücke</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/4-tabellarische_daten_auswerten.html">Auswertung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/5-tabellarische_daten_visualisieren.html">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
@@ -453,7 +455,7 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="spacy">
 <h1>spaCy<a class="headerlink" href="#spacy" title="Link to this heading">#</a></h1>
-<p>Die Open-Source-Bibliothek <em>spaCy</em> bietet <a class="reference external" href="https://dh-erfurt.github.io/digital-history/praxis/natural-language-processing.html">Natural Language Processing (NLP)</a>-Funktionalität <span id="id1">[<a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html#id5" title="Matthew Honnibal, Ines Montani, Sofie Van Landeghem, and Adriane Boyd. spaCy: Industrial-strength Natural Language Processing in Python. Zenodo, 2020. doi:10.5281/zenodo.1212303.">HMVLB20</a>]</span>. <em>spaCy</em> ist linguistisch motiviert und arbeitet mit Tokenisierung, Lemmatisierung, <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-POS"><span class="xref std std-term">POS</span></a>-Tagging etc., um z.B. Satzstrukturen zu erkennen, Wörter zu kategorisieren oder Named Entities zu identifizieren.</p>
+<p>Die Open-Source-Bibliothek <em>spaCy</em> bietet <a class="reference external" href="https://dh-erfurt.github.io/digital-history/praxis/natural-language-processing.html">Natural Language Processing (NLP)</a>-Funktionalität <span id="id1">[<a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html#id6" title="Matthew Honnibal, Ines Montani, Sofie Van Landeghem, and Adriane Boyd. spaCy: Industrial-strength Natural Language Processing in Python. Zenodo, 2020. doi:10.5281/zenodo.1212303.">HMVLB20</a>]</span>. <em>spaCy</em> ist linguistisch motiviert und arbeitet mit Tokenisierung, Lemmatisierung, <a class="reference internal" href="../weiterfuehrende_informationen/4-abkuerzungen.html#term-POS"><span class="xref std std-term">POS</span></a>-Tagging etc., um z.B. Satzstrukturen zu erkennen, Wörter zu kategorisieren oder Named Entities zu identifizieren.</p>
 <p>Um <em>spaCy</em> zu verwenden, muss zunächst ein Sprachmodell geladen werden, das auf einer bestimmten Sprache trainiert wurde. Anschließend wird der Text durch eine Pipeline geschickt, in der er tokenisiert (in Wörter und Satzzeichen zerlegt), getaggt (Wortarten und grammatische Funktionen zugewiesen) und nach Named Entities (z. B. Personen- oder Ortsnamen) durchsucht wird. Die Ergebnisse werden in einem strukturierten Doc-Objekt gespeichert, das sich gezielt durchsuchen lässt.</p>
 <p>Installieren lässt sich <em>spaCy</em> mit:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>spacy
@@ -586,7 +588,7 @@ document.write(`
 </section>
 <section id="aufgabe">
 <h2>Aufgabe<a class="headerlink" href="#aufgabe" title="Link to this heading">#</a></h2>
-<p>Wir betrachten diesen Beispieltext aus der Rhein-Ruhr-Zeitung vom 07.01.1919. [<a class="reference external" href="https://www.deutsche-digitale-bibliothek.de/newspaper/item/ZBJ3S5LCHJIKSQHDTL4URASFOIV4RYXY?issuepage=8">Quelle</a>]</p>
+<p>Grundlage ist dieser Beispieltext aus der Rhein-Ruhr-Zeitung vom 07.01.1919. [<a class="reference external" href="https://www.deutsche-digitale-bibliothek.de/newspaper/item/ZBJ3S5LCHJIKSQHDTL4URASFOIV4RYXY?issuepage=8">Quelle</a>]</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Zeitungsartikel</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
@@ -645,7 +647,7 @@ document.write(`
 <h2>Zitierte Literatur<a class="headerlink" href="#zitierte-literatur" title="Link to this heading">#</a></h2>
 <div class="docutils container" id="id2">
 <div role="list" class="citation-list">
-<div class="citation" id="id6" role="doc-biblioentry">
+<div class="citation" id="id7" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">HMVLB20</a><span class="fn-bracket">]</span></span>
 <p>Matthew Honnibal, Ines Montani, Sofie Van Landeghem, and Adriane Boyd. spaCy: Industrial-strength Natural Language Processing in Python. Zenodo, 2020. <a class="reference external" href="https://doi.org/10.5281/zenodo.1212303">doi:10.5281/zenodo.1212303</a>.</p>
 </div>

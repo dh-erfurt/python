@@ -60,7 +60,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../_static/tippy/module_libraries/1-built-in_python_module.48b93902-1e8d-4250-aab6-370192184a40.js"></script>
+    <script defer="defer" src="../_static/tippy/module_libraries/1-built-in_python_module.836c6409-4867-44a3-835a-81c247c363f8.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'module_libraries/1-built-in_python_module';</script>
@@ -184,7 +184,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/1-hallo_welt.html">Hallo Welt!</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/2-erster_ueberblick_und_orientierung.html">Erster Überblick und Orientierung</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/3-python_installieren.html">Python installieren</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten (VS Code)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../erste_schritte/4-entwicklungsumgebung_einrichten.html">Entwicklungsumgebung einrichten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/5-umgang_mit_fehlern.html">Umgang mit Fehlern</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../erste_schritte/6-programmierung_und_ki.html">KI als Hilfe beim Programmieren</a></li>
 </ul>
@@ -195,6 +195,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.html">Interpretierte und kompilierte Programmiersprachen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/4-programmierparadigmen.html">Programmierparadigmen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hintergruende/5-Boolesche-Logik.html">Boolesche Logik &amp; Boolesche Algebra</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hintergruende/6-zeichenkodierung.html">Zeichenkodierung</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Grundkonzepte und Programmierstrukturen</span></p>
 <ul class="nav bd-sidenav">
@@ -229,6 +230,7 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/1-eingabe_und_ausgabe.html">Eingabe und Ausgabe</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-dateiverarbeitung.html">Dateiverarbeitung: Dateien lesen/schreiben</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/2-1-arbeit_mit_strings.html">Arbeit mit Strings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/3-regex.html">Reguläre Ausdrücke</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/4-tabellarische_daten_auswerten.html">Auswertung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">pandas</span></code></a></li>
 <li class="toctree-l1"><a class="reference internal" href="../anwendungsbeispiele/5-tabellarische_daten_visualisieren.html">Visualisierung tabellarischer Daten mit <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
@@ -467,6 +469,12 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Aufgabe</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#collections"><code class="docutils literal notranslate"><span class="pre">collections</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Wichtige Funktionen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Beispiel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Aufgabe</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen-und-literatur">Weiterführende Informationen und Literatur</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zitierte-literatur">Zitierte Literatur</a></li>
 </ul>
@@ -501,7 +509,7 @@ document.write(`
 </pre></div>
 </div>
 <p>Eine Übersicht über die verfügbaren Module findet sich <a class="reference external" href="https://docs.python.org/3/py-modindex.html">hier</a>.</p>
-<p>Im Folgenden sollen einige Built-in Python-Module vorgestellt werden: <code class="docutils literal notranslate"><span class="pre">random</span></code>, <code class="docutils literal notranslate"><span class="pre">math</span></code>, <code class="docutils literal notranslate"><span class="pre">os</span></code>, <code class="docutils literal notranslate"><span class="pre">datetime</span></code>, <code class="docutils literal notranslate"><span class="pre">json</span></code>.</p>
+<p>Im Folgenden sollen einige Built-in Python-Module vorgestellt werden: <code class="docutils literal notranslate"><span class="pre">random</span></code>, <code class="docutils literal notranslate"><span class="pre">math</span></code>, <code class="docutils literal notranslate"><span class="pre">os</span></code>, <code class="docutils literal notranslate"><span class="pre">datetime</span></code>, <code class="docutils literal notranslate"><span class="pre">json</span></code> und <code class="docutils literal notranslate"><span class="pre">collections</span></code>.</p>
 <section id="random">
 <h2><code class="docutils literal notranslate"><span class="pre">random</span></code><a class="headerlink" href="#random" title="Link to this heading">#</a></h2>
 <p>Das Modul <code class="docutils literal notranslate"><span class="pre">random</span></code> stellt Funktionen für Zufallsauswahl und Zufallszahlen bereit.</p>
@@ -997,20 +1005,84 @@ Effi Briest von Theodor Fontane (1895)
 </div>
 </details></section>
 </section>
+<section id="collections">
+<h2><code class="docutils literal notranslate"><span class="pre">collections</span></code><a class="headerlink" href="#collections" title="Link to this heading">#</a></h2>
+<p>Das Modul <code class="docutils literal notranslate"><span class="pre">collections</span></code> stellt zusätzliche Datenstrukturen bereit. Besonders nützlich für die Arbeit mit Texten ist <code class="docutils literal notranslate"><span class="pre">Counter</span></code>, der zählt, wie oft jedes Element einer Liste vorkommt. Das Ergebnis verhält sich wie ein Dictionary mit den Elementen als Schlüsseln und ihrer Häufigkeit als Werten.</p>
+<section id="id13">
+<h3>Wichtige Funktionen<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Funktion / Methode</p></th>
+<th class="head"><p>Beschreibung</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Counter(liste)</span></code></p></td>
+<td><p>zählt die Elemente einer Liste oder die Zeichen eines Strings</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">zaehler.most_common(n)</span></code></p></td>
+<td><p>gibt die <code class="docutils literal notranslate"><span class="pre">n</span></code> häufigsten Elemente mit ihrer Anzahl zurück</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zaehler[&quot;wort&quot;]</span></code></p></td>
+<td><p>gibt die Anzahl eines Elements zurück, <code class="docutils literal notranslate"><span class="pre">0</span></code>, wenn es nicht vorkommt</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id14">
+<h3>Beispiel<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;der Rat der Stadt schreibt an den Rat der Stadt Erfurt&quot;</span>
+<span class="n">haeufigkeit</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">haeufigkeit</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>   <span class="c1"># die drei häufigsten Wörter</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">haeufigkeit</span><span class="p">[</span><span class="s2">&quot;Rat&quot;</span><span class="p">])</span>           <span class="c1"># 2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[(&#39;der&#39;, 3), (&#39;Rat&#39;, 2), (&#39;Stadt&#39;, 2)]
+2
+</pre></div>
+</div>
+</div>
+</div>
+<p>Worthäufigkeiten sind die Grundlage vieler einfacher Textanalysen. Zuvor sollte ein Text allerdings vereinheitlicht werden, etwa mit <code class="docutils literal notranslate"><span class="pre">lower()</span></code> und durch das Entfernen von Satzzeichen, sonst werden „Rat“ und „rat“ oder „Stadt“ und „Stadt.“ getrennt gezählt (vgl. <a class="reference internal" href="../anwendungsbeispiele/2-1-arbeit_mit_strings.html"><span class="std std-doc">Arbeit mit Strings</span></a>).</p>
+</section>
+<section id="id15">
+<h3>Aufgabe<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<p>Zählen Sie, wie oft jeder Buchstabe im Wort „Mississippi“ vorkommt, und geben Sie die beiden häufigsten Buchstaben aus.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Lösung</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="n">buchstaben</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="s2">&quot;Mississippi&quot;</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">buchstaben</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">buchstaben</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>   <span class="c1"># i und s kommen je viermal vor</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+</section>
 <section id="weiterfuhrende-informationen-und-literatur">
 <h2>Weiterführende Informationen und Literatur<a class="headerlink" href="#weiterfuhrende-informationen-und-literatur" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Python Standard Library: <a class="reference external" href="https://docs.python.org/3/library/index.html">https://docs.python.org/3/library/index.html</a></p></li>
 <li><p>Python Module of the Week: <a class="reference external" href="https://pymotw.com/3/index.html">https://pymotw.com/3/index.html</a></p></li>
-<li><p><span id="id13">Kofler [<a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html#id7" title="Michael Kofler. Python. Der Grundkurs. Rheinwerk, Bonn, 3 edition, 2024.">Kof24</a>]</span></p></li>
+<li><p><span id="id16">Kofler [<a class="reference internal" href="../weiterfuehrende_informationen/1-zitierte_literatur.html#id8" title="Michael Kofler. Python. Der Grundkurs. Rheinwerk, Bonn, 3 edition, 2024.">Kof24</a>]</span></p></li>
 </ul>
 </section>
 <section id="zitierte-literatur">
 <h2>Zitierte Literatur<a class="headerlink" href="#zitierte-literatur" title="Link to this heading">#</a></h2>
-<div class="docutils container" id="id14">
+<div class="docutils container" id="id17">
 <div role="list" class="citation-list">
-<div class="citation" id="id20" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id13">Kof24</a><span class="fn-bracket">]</span></span>
+<div class="citation" id="id24" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id16">Kof24</a><span class="fn-bracket">]</span></span>
 <p>Michael Kofler. <em>Python. Der Grundkurs</em>. Rheinwerk, Bonn, 3 edition, 2024.</p>
 </div>
 </div>
@@ -1111,6 +1183,12 @@ Effi Briest von Theodor Fontane (1895)
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Wichtige Funktionen</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Beispiel</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">Aufgabe</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#collections"><code class="docutils literal notranslate"><span class="pre">collections</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Wichtige Funktionen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Beispiel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">Aufgabe</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weiterfuhrende-informationen-und-literatur">Weiterführende Informationen und Literatur</a></li>
