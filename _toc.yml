@@ -19,6 +19,7 @@ parts:
   - file: hintergruende/3-interpretierte_und_kompilierte_programmiersprachen.ipynb
   - file: hintergruende/4-programmierparadigmen.ipynb
   - file: hintergruende/5-Boolesche-Logik.ipynb
+  - file: hintergruende/6-zeichenkodierung.ipynb
 - caption: Grundkonzepte und Programmierstrukturen
   chapters:
   - file: grundkonzepte_und_programmstruktur/1-grundlegende_syntax.ipynb
@@ -47,6 +48,7 @@ parts:
   chapters:
   - file: anwendungsbeispiele/1-eingabe_und_ausgabe.ipynb
   - file: anwendungsbeispiele/2-dateiverarbeitung.ipynb
+  - file: anwendungsbeispiele/2-1-arbeit_mit_strings.ipynb
   - file: anwendungsbeispiele/3-regex.ipynb
   - file: anwendungsbeispiele/4-tabellarische_daten_auswerten.ipynb
   - file: anwendungsbeispiele/5-tabellarische_daten_visualisieren.ipynb
